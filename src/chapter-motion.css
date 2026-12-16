@@ -1,0 +1,141 @@
+/* The page content stays put. Marks travel across the paper or screen. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Home: a highlight reads the existing rounds and finishes at the bill. */
+  [data-chapter="register"] .register :is(.order-row,.due) { position: relative; isolation: isolate; }
+  [data-chapter="register"] .order-row { --read: clamp(0,(var(--chapter) - var(--at,.02)) * 4.5,1); }
+  [data-chapter="register"] .order-row:nth-child(3) { --at: .21; }
+  [data-chapter="register"] .order-row:nth-child(4) { --at: .40; }
+  [data-chapter="register"] .due { --read: clamp(0,(var(--chapter) - .63) * 3.4,1); }
+  [data-chapter="register"] .register :is(.order-row,.due)::before {
+    content: ""; position: absolute; z-index: -1; inset: 9% -.20em;
+    background: linear-gradient(90deg,#72f3ae42,#72f3ae16 78%,transparent);
+    border-radius: .3em; pointer-events: none;
+    transform: scaleX(var(--read)); transform-origin: left center;
+  }
+  [data-chapter="register"] .register .due::before { background: #72f3ae44; inset-block: 6%; }
+  [data-chapter="register"] .order-row img {
+    scale: calc(1 + sin(var(--read) * 180deg) * .12);
+  }
+
+  /* Counter: each separate round lines up before the running total is marked. */
+  .product-art[data-chapter] { overflow: clip; }
+  [data-chapter="rounds"] .demo-orders li {
+    --read: clamp(0,(var(--chapter) - var(--at,0)) * 3.5,1);
+    position: relative; translate: calc((1 - var(--read)) * 17px) 0;
+  }
+  [data-chapter="rounds"] .demo-orders li:nth-child(2) { --at: .21; }
+  [data-chapter="rounds"] .demo-orders li:nth-child(3) { --at: .41; }
+  [data-chapter="rounds"] .demo-orders li::after {
+    content: ""; position: absolute; inset: -1px 0 auto; height: 1px;
+    background: #006b4170; transform-origin: left;
+    transform: scaleX(var(--read));
+  }
+  [data-chapter="rounds"] .demo-total {
+    --set: clamp(0,(var(--chapter) - .63) * 3,1);
+    position: relative; isolation: isolate;
+  }
+  [data-chapter="rounds"] .demo-total::after {
+    content: ""; position: absolute; z-index: -1; inset: .22rem -.50rem -.27rem;
+    border-radius: .45rem; background: var(--mint-wash);
+    transform-origin: left; transform: scaleX(var(--set));
+  }
+
+  /* Direct pickup: the menu shifts toward the handoff as the pickup slip
+     comes out and its existing selection mark is traced. */
+  [data-chapter="pickup"] .pickup-composition {
+    --choice: clamp(0,(var(--chapter) - .06) * 1.7,1);
+    --ready: clamp(0,(var(--chapter) - .35) * 1.8,1);
+  }
+  [data-chapter="pickup"] .menu-sample {
+    translate: calc((var(--choice) - 1) * 11px) 0;
+  }
+  [data-chapter="pickup"] .menu-sample .dish {
+    transform-origin: 50% 65%;
+    scale: calc(.94 + var(--choice) * .06);
+  }
+  [data-chapter="pickup"] .collect-slip {
+    position: relative; isolation: isolate;
+    translate: calc((1 - var(--ready)) * 20px) calc((1 - var(--ready)) * 22px);
+    rotate: calc((1 - var(--ready)) * 6deg);
+  }
+  [data-chapter="pickup"] .collect-slip::before {
+    content: ""; position: absolute; inset: 1.45rem auto auto -.85rem; width: .85rem;
+    border-top: 2px dotted var(--color-pandan);
+    transform-origin: right; transform: scaleX(var(--ready));
+  }
+  [data-chapter="pickup"] .collect-slip::after {
+    content: ""; position: absolute; inset: 0 0 auto; height: 5px;
+    z-index: -1; background: var(--color-mint); border-radius: 12px 12px 0 0;
+    transform-origin: left; transform: scaleX(var(--ready));
+  }
+  [data-chapter="pickup"] .collect-slip .icon path {
+    stroke-dasharray: 34; stroke-dashoffset: calc((1 - var(--ready)) * 34);
+  }
+
+  /* Kitchen: tickets slide in on opposite rails. The actual status wording
+     never changes. The report draws its two example amounts (85/15). */
+  [data-chapter="dockets"] .kitchen-ticket {
+    --dock: clamp(0,(var(--chapter) - var(--at,0)) * 1.55,1);
+    position: relative;
+    translate: calc((1 - var(--dock)) * var(--dock-x,-30px)) calc((1 - var(--dock)) * 7px);
+    rotate: calc((1 - var(--dock)) * var(--pitch,-2.2deg));
+  }
+  [data-chapter="dockets"] .kitchen-ticket:nth-child(2) { --at: .22; --dock-x: 30px; --pitch: 2.2deg; }
+  [data-chapter="dockets"] .kitchen-ticket::after {
+    content: ""; position: absolute; inset: .65rem auto .65rem 0; width: 3px;
+    background: var(--color-pandan); opacity: .76; border-radius: 2px;
+    transform-origin: top; transform: scaleY(var(--dock));
+  }
+  [data-chapter="dockets"] .kitchen-ticket .demo-tag {
+    scale: calc(.94 + var(--dock) * .06);
+  }
+  [data-chapter="sales"] .sales-lines > div:nth-child(-n+2) { position: relative; }
+  [data-chapter="sales"] .sales-lines > div:nth-child(1) { --share: 85%; --from: .02; }
+  [data-chapter="sales"] .sales-lines > div:nth-child(2) { --share: 15%; --from: .28; }
+  [data-chapter="sales"] .sales-lines > div:nth-child(-n+2)::after {
+    --amount: clamp(0,(var(--chapter) - var(--from)) * 1.65,1);
+    content: ""; position: absolute; inset: auto auto 2px 0; width: var(--share); height: 3px;
+    border-radius: 99px; background: #218457; opacity: .72;
+    transform-origin: left; transform: scaleX(var(--amount));
+  }
+  [data-chapter="sales"] .demo-total strong {
+    --sum: clamp(0,(var(--chapter) - .63) * 2.7,1);
+    position: relative; isolation: isolate;
+  }
+  [data-chapter="sales"] .demo-total strong::after {
+    content: ""; position: absolute; z-index: -1; inset: 58% -.23rem 11%;
+    border-radius: 2px; background: var(--color-mint);
+    transform-origin: left; transform: scaleX(var(--sum));
+  }
+
+  /* Setup: mark the existing checklist one line at a time, then stamp it. */
+  :is([data-chapter="checklist"],[data-chapter="inclusions"]) .tick-list li {
+    --tick: clamp(0,(var(--chapter) - var(--at,.05)) * 3.6,1);
+    background: linear-gradient(90deg,#72f3ae34,transparent 86%) left / calc(var(--tick) * 100%) 100% no-repeat;
+  }
+  :is([data-chapter="checklist"],[data-chapter="inclusions"]) .tick-list li:nth-child(2) { --at: .24; }
+  :is([data-chapter="checklist"],[data-chapter="inclusions"]) .tick-list li:nth-child(3) { --at: .43; }
+  :is([data-chapter="checklist"],[data-chapter="inclusions"]) .tick-list li:nth-child(4) { --at: .62; }
+  :is([data-chapter="checklist"],[data-chapter="inclusions"]) .tick-list li::before {
+    clip-path: inset(0 calc((1 - var(--tick)) * 100%) 0 0);
+  }
+  [data-chapter="checklist"] .setup-slip .demo-tag {
+    --stamp: clamp(0,(var(--chapter) - .68) * 3.5,1);
+    transform-origin: left center;
+    translate: 0 calc((1 - var(--stamp)) * -6px);
+    rotate: calc((1 - var(--stamp)) * -5deg);
+    scale: calc(.91 + var(--stamp) * .09);
+    box-shadow: inset 0 0 0 1px rgb(0 90 53 / var(--stamp));
+  }
+
+  /* Across the workflow ledger and the final divider, draw the existing
+     reading line without shifting the surrounding content or actions. */
+  .workflow-list li[data-scene]:not(:last-child) {
+    background: linear-gradient(var(--line-strong),var(--line-strong)) 1.17rem 100% /
+      1px max(0px,calc((100% - 3.66rem) * var(--scene-progress))) no-repeat;
+  }
+  .tiles[data-chapter="tear"]::after {
+    border-color: var(--color-pandan); transform-origin: left;
+    transform: scaleX(var(--chapter));
+  }
+}
