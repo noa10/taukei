@@ -29,7 +29,7 @@ const bill = `<div class="bill">
   <div class="due"><div>Total due<strong>RM${total}.00</strong></div><b>Settle bill ${icon('right')}</b></div>
 </div>`
 const rail = `<div class="rail">
-  <img src="/favicon.svg" width="52" height="48" alt="">
+  <img src="/tauke-receipt-icon.svg" width="52" height="52" alt="">
   <span>${icon('tables')}Tables</span><span>${icon('receipt')}Orders</span>
   <span>${icon('kitchen')}Kitchen</span><span>${icon('reports')}Reports</span>
 </div>`
@@ -52,7 +52,7 @@ function contacts(config) {
 
 export function render(html, config, route = '/') {
   const contact = contacts(config)
-  const logo = '<img src="/favicon.svg" alt="" width="52" height="48"><img src="/src/media/wordmark.svg" alt="Tauke" width="5176" height="1590">'
+  const logo = '<img src="/src/media/tauke-receipt-logo.svg" alt="" width="1908" height="466">'
   const slots = {
     ...contact,
     ...layout(config, route, contact, logo),

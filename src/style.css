@@ -54,8 +54,7 @@ p { font-size: clamp(17px, 1.36vw, 21px); line-height: 1.55; color: #514b42; fon
 header { background: var(--color-cream); border-bottom: 1px solid var(--line); }
 header .wrap { height: var(--header); position: relative; }
 .logo { display: inline-flex; gap: .32em; align-items: center; flex: none; }
-.logo img:first-child { width: 2.9em; }
-.logo img:last-child { width: 7em; }
+.logo img { width: 10.2em; height: auto; }
 .follow:hover, .address:hover, summary:hover { color: var(--color-chilli); }
 .actions { gap: 14px; }
 .action {
@@ -112,7 +111,10 @@ h1 { font-size: min(6.05vw, 91px); line-height: 1.018; letter-spacing: -.031em; 
   overflow: hidden;
 }
 .rail { width: 16%; background: var(--color-chilli); display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; color: white; font-size: .78em; font-weight: 650; }
-.rail img { width: 3.15em; filter: brightness(0) invert(1); margin-bottom: .35em; }
+.rail img {
+  width: 3.15em; height: auto; margin-bottom: .35em;
+  padding: .18em; border-radius: .42em; background: var(--color-paper);
+}
 .rail span { display: grid; justify-items: center; gap: .25em; padding: .56em 0; width: 80%; }
 .rail span:first-of-type { color: var(--color-chilli); background: var(--color-paper); border-radius: .58em; }
 .rail .icon { width: 1.6em; height: 1.6em; }
@@ -179,7 +181,7 @@ h1 { font-size: min(6.05vw, 91px); line-height: 1.018; letter-spacing: -.031em; 
   .register .rail { font-size: .8em; }
   .register .rail span { padding-block: .25em; }
   .register .rail span svg { width: 1.36em; height: 1.36em; }
-  .register .rail img { width: 2.45em; }
+  .register .rail img { width: max(19px, 2.52em); }
   .register .bill { padding-inline: .93em; }
   .register .order-row { gap: .54em; }
   .register .order-row img { width: 2.32em; }

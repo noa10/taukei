@@ -15,7 +15,7 @@ export function layout(config, route, contact, logo) {
   const page = pages[route]
   if (!page) throw Error('Unknown Tauke route ' + route)
   const canonical = escape(new URL(route, config.canonical).href)
-  const cover = escape(new URL('tauke-counter.jpg', config.canonical).href)
+  const cover = escape(new URL('tauke-receipt-social.jpg', config.canonical).href)
   const homeLabel = route === '/' ? ' aria-current="page"' : ''
   const productActive = productRoutes.includes(route) ? ' product-active' : ''
 
@@ -26,14 +26,14 @@ export function layout(config, route, contact, logo) {
     <meta name="description" content="${escape(page.description)}">
     <link rel="canonical" href="${canonical}">
     <meta name="theme-color" content="#FAF6ED">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/tauke-receipt-icon.svg" type="image/svg+xml">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Tauke">
     <meta property="og:url" content="${canonical}">
     <meta property="og:title" content="${escape(page.socialTitle || page.title)}">
     <meta property="og:description" content="${escape(page.socialDescription || page.description)}">
     <meta property="og:image" content="${cover}">
-    <meta property="og:image:alt" content="A Tauke register with an illustrative restaurant order.">
+    <meta property="og:image:alt" content="The Tauke receipt logo next to a register with an illustrative Table 5 order.">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
