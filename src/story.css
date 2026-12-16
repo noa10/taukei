@@ -105,14 +105,14 @@
 .reports strong { color: var(--color-pandan); margin-bottom: .45em; }
 .reports .line { font-size: .93em; }
 
-details { border-bottom: 1px solid var(--line-strong); }
+main details { border-bottom: 1px solid var(--line-strong); }
 .feature details { margin-top: 1.5em; border-top: 1px solid var(--line-strong); }
-summary { cursor: pointer; list-style: none; padding-block: 1.2em; display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-weight: 700; }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; font-size: 1.4em; font-weight: 500; color: var(--color-pandan); line-height: 1; }
-details[open] summary::after { content: "−"; }
-details p,.feature details p { margin: 0 0 1.2em; font-size: 1.06rem; max-width: 60ch; }
-details a,.address { text-decoration: underline; text-underline-offset: .22em; }
+main summary { cursor: pointer; list-style: none; padding-block: 1.2em; display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-weight: 700; }
+main summary::-webkit-details-marker { display: none; }
+main summary::after { content: "+"; font-size: 1.4em; font-weight: 500; color: var(--color-pandan); line-height: 1; }
+main details[open] summary::after { content: "−"; }
+main details p,.feature details p { margin: 0 0 1.2em; font-size: 1.06rem; max-width: 60ch; }
+main details a,.address { text-decoration: underline; text-underline-offset: .22em; }
 #faq { background: var(--color-sage); padding-block: var(--spacing-section); }
 #faq .wrap { grid-template-columns: 38% 1fr; }
 #faq summary { font-size: clamp(18px, 1.45vw, 22px); }
@@ -167,8 +167,8 @@ footer .logo { font-size: .86em; }
 @media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) and (overflow: clip) {
     /* Keep clipping without making each scene a separate scroll container. */
-    .scene { overflow: clip; }
-    .scene > * {
+    .steps[data-motion-ready] .scene { overflow: clip; }
+    .steps[data-motion-ready] .scene > * {
       animation: arrival linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 42%;

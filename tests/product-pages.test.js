@@ -45,7 +45,12 @@ test('all pages retain a usable native product disclosure and current-place indi
   for (const [route, html] of site) {
     assert.match(html, /<nav[^>]+aria-label="Main"/)
     assert.match(html, /<nav[^>]+aria-label="Explore Tauke"/)
-    assert.match(html, /<details class="product-nav[^"]*">\s*<summary>Product<\/summary>/)
+    assert.match(html, /<details class="compact-nav" id="menu-compact">\s*<summary class="menu-toggle"/)
+    for (const id of ['product-wide', 'product-compact']) {
+      assert.ok(html.includes('<details id="' + id + '" class="product-nav'))
+      assert.ok(html.includes('<summary aria-controls="' + id + '-links">Product</summary>'))
+      assert.ok(html.includes('id="' + id + '-links"'))
+    }
     for (const product of productRoutes) assert.ok(html.includes('href="' + product + '"'))
     assert.ok(html.includes('href="' + route + '"') && html.includes('aria-current="page"'))
     assert.doesNotMatch(html, /\bMad Krapow\b|\.env\b|worktree|<form\b/i)
@@ -57,6 +62,6 @@ test('all nested review pages support an email-only contact configuration', () =
   for (const [route, page] of Object.entries(pages).filter(([r]) => r !== '/')) {
     const html = render(readFileSync(new URL('../' + page.file, import.meta.url), 'utf8'), { ...config, whatsapp: '' }, route)
     assert.doesNotMatch(html, /https:\/\/wa\.me\/|Chat on WhatsApp/)
-    assert.equal((html.match(/href="mailto:/g) || []).length, 3)
+    assert.equal((html.match(/href="mailto:/g) || []).length, 4)
   }
 })

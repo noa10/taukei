@@ -1,5 +1,6 @@
 // Keep the original ordered scenes available until motion is ready.
 const story = document.querySelector('.steps')
+if (story) story.dataset.motionReady = ''
 const desktop = matchMedia('(min-width: 900px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)')
 let dispose
 let observer

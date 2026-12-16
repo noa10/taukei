@@ -1,0 +1,24 @@
+/* Let a receipt move through its print window, without hiding adjacent copy. */
+.scene-reveal {
+  --travel: calc((1 - var(--scene-progress, 1)) * var(--scene-distance, 18px));
+  --cut: calc((1 - var(--scene-progress, 1)) * var(--scene-trim, 42%));
+  translate: 0 var(--travel);
+  clip-path: inset(-1rem -1rem var(--cut) -1rem);
+}
+.scene-reveal[data-settled] { translate: none; clip-path: none; }
+.workflow-list li { position: relative; }
+.workflow-list li[data-scene]::after {
+  content: ""; position: absolute; inset: -1px 0 auto; height: 1px; pointer-events: none;
+  background: var(--color-pandan); transform-origin: left;
+  transform: scaleX(var(--scene-progress, 0));
+}
+.workflow-list li[data-scene]::before {
+  background: color-mix(in srgb, var(--mint-wash), var(--color-mint) calc(var(--scene-progress, 0) * 29%));
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-reveal { translate: none; clip-path: none; }
+  .workflow-list li[data-scene]::after { content: none; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .offer-card h3 a { transition: color .19s ease, text-decoration-color .19s ease; }
+}

@@ -1,4 +1,3 @@
-import { icon } from './icons.js'
 import { pages, productRoutes } from './pages.js'
 
 const escape = value => value.replace(/[&<>\x22]/g, char => ({
@@ -18,6 +17,14 @@ export function layout(config, route, contact, logo) {
   const cover = escape(new URL('tauke-forest-social.jpg', config.canonical).href)
   const homeLabel = route === '/' ? ' aria-current="page"' : ''
   const productActive = productRoutes.includes(route) ? ' product-active' : ''
+
+  const productMenu = id => `<details id="${id}" class="product-nav${productActive}">
+    <summary aria-controls="${id}-links">Product</summary>
+    <div class="product-links" id="${id}-links">${productRoutes.map(path => productLink(path, route)).join('')}</div>
+  </details>`
+  const destinations = `<a class="top-link" href="/#how">See it in action</a>
+    ${productLink('/setup/', route, 'top-link')}
+    ${contact.primary}`
 
   return {
     head: `<meta charset="utf-8">
@@ -42,19 +49,21 @@ export function layout(config, route, contact, logo) {
     <link rel="stylesheet" href="/src/style.css">
     <script type="module" src="/src/main.js"></script>`,
     header: `<a class="skip" href="#main">Skip to content</a>
-    <header class="masthead sticky top-0 z-30">
-      <div class="wrap flex items-center justify-between">
+    <header class="masthead">
+      <div class="nav-frame">
         <a class="logo" href="/" aria-label="Tauke home"${homeLabel}>${logo}</a>
-        <nav class="site-nav" aria-label="Main" id="links">
-          <details class="product-nav${productActive}">
-            <summary>Product</summary>
-            <div class="product-links">${productRoutes.map(path => productLink(path, route)).join('')}</div>
-          </details>
-          <a class="top-link" href="/#how">See it in action</a>
-          ${productLink('/setup/', route, 'top-link')}
+        <nav class="site-nav wide-nav" aria-label="Main">
+          ${productMenu('product-wide')}
+          ${destinations}
         </nav>
-        ${contact.primary}
-        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links" hidden>${icon('menu')}</button>
+        <details class="compact-nav" id="menu-compact">
+          <summary class="menu-toggle" aria-controls="compact-links"><span class="sr-only">Menu</span><span class="nav-glyph" aria-hidden="true"></span></summary>
+          <nav class="site-nav compact-panel" id="compact-links" aria-label="Main">
+            <div class="menu-caption" aria-hidden="true">Menu</div>
+            ${productMenu('product-compact')}
+            ${destinations}
+          </nav>
+        </details>
       </div>
     </header>`,
     footer: `<footer class="site-footer">
