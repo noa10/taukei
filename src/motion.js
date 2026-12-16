@@ -30,6 +30,8 @@ export function animate(story) {
       if (i) timeline.to(panels[i - 1], { opacity: 0, y: -28 }, i - .11)
         .to(panel, { opacity: 1, y: 0 }, i - .11)
     })
+    const handoff = panels[0].querySelector('.handoff-stub')
+    if (handoff) timeline.from(handoff, { y: 16, opacity: .6 }, .61)
     timeline.from(panels[1].querySelector('.ticket'), { x: 80, opacity: 0 }, 1.13)
       .from(panels[1].querySelector('.progression span:last-child'), { scale: .68, opacity: 0 }, 1.27)
       .from(panels[2].querySelectorAll('.order-row:not(:nth-child(2))'), { x: 48, opacity: 0, stagger: .14 }, 2.12)
