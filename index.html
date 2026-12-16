@@ -1,43 +1,11 @@
 <!doctype html>
 <html lang="en-MY">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tauke — Restaurant POS for Malaysian restaurants and cafés</title>
-    <meta name="description" content="Run your counter, table QR orders, kitchen tickets and sales reports with Tauke. See how one lunch service works and ask for a restaurant POS quote.">
-    <link rel="canonical" href="{{canonical}}">
-    <meta name="theme-color" content="#FAF6ED">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Tauke">
-    <meta property="og:url" content="{{canonical}}">
-    <meta property="og:title" content="Tauke — Restaurant POS for Malaysia">
-    <meta property="og:description" content="Follow a lunch order from the first table scan to the last receipt.">
-    <meta property="og:image" content="{{canonical}}tauke-counter.jpg">
-    <meta property="og:image:alt" content="The Tauke register showing three Table 5 orders totalling RM85.">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta name="twitter:card" content="summary_large_image">
-    <link rel="preload" href="/src/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/src/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/src/style.css">
-    <script type="module" src="/src/main.js"></script>
+    {{head}}
   </head>
   <body id="top">
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="sticky top-0 z-30">
-      <div class="wrap flex items-center justify-between">
-        <a class="logo" href="#top" aria-label="Tauke home">{{logo}}</a>
-        <nav aria-label="Main" id="links">
-          <a href="#how">How it works</a>
-          <a href="#features">Features</a>
-          <a href="#faq">FAQ</a>
-        </nav>
-        {{primary}}
-        <button type="button" aria-label="Menu" aria-expanded="false" aria-controls="links" hidden>{{icon-menu}}</button>
-      </div>
-    </header>
-    <main id="main">
+    {{header}}
+    <main id="main" tabindex="-1">
       <section class="hero wrap grid items-center" aria-labelledby="headline">
         <div class="intro">
           <h1 id="headline">From the first<br> order to the<br> last receipt.</h1>
@@ -149,77 +117,30 @@
         </div>
       </section>
 
-      <section id="features" class="features wrap" aria-labelledby="features-title">
-        <h2 class="text-center" id="features-title">Explore Tauke</h2>
-        <article class="feature">
-          <div class="sample" role="img" aria-label="Tables view showing open and occupied tables, with RM85 due on Table 5.">
-            <div class="panel floor">
-              <div class="bar">{{icon-tables}} Dine-in <span>Takeaway</span></div>
-              <div class="floor-grid">
-                <div>1<small>Open</small></div><div>2<small>Open</small></div><div>3<small>Open</small></div>
-                <div>4<small>Open</small></div><div class="occupied">5<small>RM85.00</small></div><div>6<small>Open</small></div>
-              </div>
-            </div>
-          </div>
-          <div>
-            <h3>Run service</h3>
-            <p>Switch between takeaway and dine-in at the counter. See which tables are occupied and send orders from the register or a table QR code to the kitchen.</p>
-            <details><summary>Kitchen screens, printers and offline sales</summary>
-              <p>Use a kitchen display or print dockets and receipts with compatible thermal printers. A prepared register can record certain new cash sales during an outage. <a href="#offline">See what works offline.</a></p>
-            </details>
-          </div>
-        </article>
-        <article class="feature">
-          <div class="sample" role="img" aria-label="A restaurant’s own ordering site with pickup selected and a nasi lemak ayam menu item.">
-            <div class="panel shop">
-              <div class="bar">{{icon-bag}} Lunch menu</div>
-              <div class="options"><b>Pickup</b> Delivery</div>
-              <div class="line"><div><b>Nasi lemak ayam</b><small>RM15.00</small></div>{{food-rice}}</div>
-            </div>
-          </div>
-          <div>
-            <h3>Take direct orders</h3>
-            <p>Give regulars a website with your name and menu. They can order ahead for pickup, track orders and check past purchases from their account.</p>
-            <details><summary>Delivery, bulk orders and a customer app</summary>
-              <p>Add delivery where available. Review large order enquiries with the customer before confirming. A dedicated customer app is a separate project.</p>
-            </details>
-          </div>
-        </article>
-        <article class="feature">
-          <div class="sample" role="img" aria-label="Menu management with teh ais available and cendol marked sold out.">
-            <div class="panel manage">
-              <div class="bar">Menu availability {{icon-bell}}</div>
-              <div class="line">{{food-tea}}<b>Teh ais</b><span class="paid">Available</span></div>
-              <div class="line">{{food-ice}}<b>Cendol</b><span class="unpaid">Sold out</span></div>
-            </div>
-          </div>
-          <div>
-            <h3>Manage the restaurant</h3>
-            <p>Out of cendol? Mark it sold out. Change prices, offer extras and set up promotions without reprinting the menu.</p>
-            <details><summary>Staff permissions and merchant controls</summary>
-              <p>Give staff access based on their roles. Use the merchant app to manage orders and choose which registered devices receive new order alerts.</p>
-            </details>
-          </div>
-        </article>
-        <article class="feature">
-          <div class="sample" role="img" aria-label="Sample revenue of RM100 includes RM85 from the three web orders at Table 5 and RM15 from the counter takeaway. Top item is nasi lemak ayam.">
-            <div class="panel reports">
-              <div class="bar">Sales report <span>{{icon-calendar}} Today</span></div>
-              <small>Revenue</small><strong>RM100.00</strong>
-              <div class="line">Web <b>3 orders</b></div>
-              <div class="line">Counter POS <b>1 order</b></div>
-              <div class="line">Top item <b>Nasi lemak ayam</b></div>
-            </div>
-          </div>
-          <div>
-            <h3>Close the day</h3>
-            <p>Check payments against the till. Review revenue for the dates you choose, see how many orders came through each channel and spot your best-selling dishes.</p>
-            <details><summary>Payment checks and CSV exports</summary>
-              <p>In this example, Table 5’s three QR orders count as web orders. Their RM85 plus the RM15 takeaway makes RM100 for the day.</p>
-              <p>Compare recorded payments with your cash and payment provider records. Export the sales data as a CSV for your accounts.</p>
-            </details>
-          </div>
-        </article>
+      <section id="features" class="wrap offer-home" aria-labelledby="offer-title">
+        <div class="offer-heading">
+          <div><div class="kicker">What Tauke gives you</div><h2 id="offer-title">The tools behind that lunch rush.</h2></div>
+          <p>Start with the counter, tables and kitchen. When you’re ready, give guests a way to order directly from your restaurant online.</p>
+        </div>
+        <div class="offer-grid">
+          <article class="offer-card offer-counter">
+            <div class="offer-card-art" aria-hidden="true"><div class="mini-tables"><span>3</span><span>4</span><strong>Table 5<br><small>3 orders</small></strong></div></div>
+            <div class="offer-card-copy"><div class="kicker">Front of house</div><h3><a href="/counter-table/">Counter &amp; tables</a></h3><p>Take walk-in orders, let guests scan to order, and settle several rounds at the counter.</p></div>
+          </article>
+          <article class="offer-card offer-direct">
+            <div class="offer-card-art" aria-hidden="true"><div class="mini-menu">{{food-rice}}<div><strong>Lunch menu</strong><small>Pickup at the shop</small></div></div></div>
+            <div class="offer-card-copy"><div class="kicker">Optional ordering channel</div><h3><a href="/direct-ordering/">Direct ordering</a></h3><p>Give regulars your own online menu, with pickup ordering and checkout set up for your restaurant.</p></div>
+          </article>
+          <article class="offer-card offer-kitchen">
+            <div class="offer-card-art" aria-hidden="true"><div class="mini-ticket"><strong>Kitchen ticket</strong><small>4 × Nasi lemak ayam</small><span>Sambal on the side</span></div></div>
+            <div class="offer-card-copy"><div class="kicker">Behind the counter</div><h3><a href="/kitchen-reports/">Kitchen &amp; reports</a></h3><p>Show staff exactly what to make, update availability, and see how the day’s sales add up.</p></div>
+          </article>
+          <article class="offer-card offer-setup">
+            <div class="offer-card-art" aria-hidden="true"><div class="mini-check"><span>{{icon-check}} Menu</span><span>{{icon-check}} Staff</span><span>{{icon-check}} Test service</span></div></div>
+            <div class="offer-card-copy"><div class="kicker">Plan your setup</div><h3><a href="/setup/">What’s included</a></h3><p>See what goes into a one-restaurant setup, what’s optional and what we check with your team before launch.</p></div>
+          </article>
+        </div>
+        <p class="offer-note">A prepared register can record certain new cash sales during an outage. <a href="#offline">See what works offline.</a></p>
       </section>
 
       <section id="faq" aria-labelledby="faq-title">
@@ -249,16 +170,8 @@
           </div>
         </div>
       </section>
-      <div class="tiles" aria-hidden="true"></div>
-      <section class="closing text-center" aria-labelledby="contact-title">
-        <h2 id="contact-title">Let’s talk about your restaurant</h2>
-        <p>Discuss your setup, request a quote or arrange a demo {{contact}}.</p>
-        {{actions}}
-      </section>
+      {{closing}}
     </main>
-    <footer class="wrap flex items-center justify-between">
-      <a class="logo" href="#top" aria-label="Tauke home">{{logo}}</a>
-      {{address}}
-    </footer>
+    {{footer}}
   </body>
 </html>

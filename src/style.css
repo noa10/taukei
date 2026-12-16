@@ -1,7 +1,13 @@
 @import "tailwindcss" source(none);
 @source "../index.html";
 @source "./template.js";
+@source "./layout.js";
+@source "../counter-table/index.html";
+@source "../direct-ordering/index.html";
+@source "../kitchen-reports/index.html";
+@source "../setup/index.html";
 @import "./story.css";
+@import "./offers.css";
 
 @font-face {
   font-family: Fraunces;
@@ -50,9 +56,7 @@ header .wrap { height: var(--header); position: relative; }
 .logo { display: inline-flex; gap: .32em; align-items: center; flex: none; }
 .logo img:first-child { width: 2.9em; }
 .logo img:last-child { width: 7em; }
-nav { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: clamp(28px, 3.4vw, 54px); }
-nav a { padding-block: 12px; font-weight: 650; white-space: nowrap; }
-nav a:hover, .follow:hover, .address:hover, summary:hover { color: var(--color-chilli); }
+.follow:hover, .address:hover, summary:hover { color: var(--color-chilli); }
 .actions { gap: 14px; }
 .action {
   display: inline-flex;
@@ -146,11 +150,7 @@ h1 { font-size: min(6.05vw, 91px); line-height: 1.018; letter-spacing: -.031em; 
   header button { margin-left: 14px; }
   header .wrap { height: auto; min-height: var(--header); flex-wrap: wrap; }
   header.enhanced .wrap { flex-wrap: nowrap; }
-  nav { position: static; order: 1; width: 100%; justify-content: center; transform: none; }
   header:has(button[hidden]) { position: relative; }
-  header.enhanced nav { position: absolute; background: var(--color-cream); left: calc(-1 * var(--spacing-gutter)); top: 100%; width: 100vw; padding: 4px var(--spacing-gutter) 16px; flex-direction: column; gap: 0; border-bottom: 1px solid var(--line); }
-  header.enhanced nav a { border-top: 1px solid var(--line); }
-  header.enhanced:has([aria-expanded="false"]) nav { display: none; }
   .hero { grid-template-columns: 100%; text-align: center; justify-items: center; row-gap: 34px; padding-block: 48px 38px; }
   h1 { font-size: clamp(54px, 8.9vw, 72px); text-wrap: balance; max-width: 10.5em; }
   h1 br { display: none; }
@@ -167,7 +167,6 @@ h1 { font-size: min(6.05vw, 91px); line-height: 1.018; letter-spacing: -.031em; 
   header .logo { font-size: 11.5px; }
   header .action { font-size: 13px; padding-inline: .93em; height: 42px; gap: .38em; }
   header button { margin-left: 5px; }
-  nav { gap: 24px; font-size: 15px; }
   .hero { padding-block: 40px 32px; row-gap: 28px; }
   h1 { font-size: 12.5vw; max-width: 7.3em; margin-inline: auto; }
   h1 br { display: initial; }

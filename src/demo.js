@@ -8,7 +8,7 @@ function setup() {
   observer?.disconnect()
   dispose?.()
   dispose = undefined
-  if (!desktop.matches || !('IntersectionObserver' in window)) return
+  if (!story || !desktop.matches || !('IntersectionObserver' in window)) return
 
   observer = new IntersectionObserver(async ([entry], instance) => {
     if (!entry.isIntersecting) return

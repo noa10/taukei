@@ -1,4 +1,5 @@
 import { icon } from './icons.js'
+import { layout } from './layout.js'
 
 const orders = [
   { item: 'Nasi lemak ayam', qty: 4, amount: 60, picture: 'rice', id: 104, time: '12:08' },
@@ -49,11 +50,13 @@ function contacts(config) {
   }
 }
 
-export function render(html, config) {
+export function render(html, config, route = '/') {
+  const contact = contacts(config)
+  const logo = '<img src="/favicon.svg" alt="" width="52" height="48"><img src="/src/media/wordmark.svg" alt="Tauke" width="5176" height="1590">'
   const slots = {
-    ...contacts(config),
-    canonical: config.canonical,
-    logo: '<img src="/favicon.svg" alt="" width="52" height="48"><img src="/src/media/wordmark.svg" alt="Tauke" width="5176" height="1590">',
+    ...contact,
+    ...layout(config, route, contact, logo),
+    logo,
     screen: rail + bill,
     bill,
     receipts: orders.map(o => `<div class="slip"><b>Table 5</b><span>#${o.id}</span><strong>RM${o.amount}.00</strong>Paid</div>`).join(''),
