@@ -15,7 +15,7 @@ export function layout(config, route, contact, logo) {
   const page = pages[route]
   if (!page) throw Error('Unknown Tauke route ' + route)
   const canonical = escape(new URL(route, config.canonical).href)
-  const cover = escape(new URL('tauke-receipt-social.jpg', config.canonical).href)
+  const cover = escape(new URL('tauke-forest-social.jpg', config.canonical).href)
   const homeLabel = route === '/' ? ' aria-current="page"' : ''
   const productActive = productRoutes.includes(route) ? ' product-active' : ''
 
@@ -25,7 +25,7 @@ export function layout(config, route, contact, logo) {
     <title>${escape(page.title)}</title>
     <meta name="description" content="${escape(page.description)}">
     <link rel="canonical" href="${canonical}">
-    <meta name="theme-color" content="#FAF6ED">
+    <meta name="theme-color" content="#FAF7ED">
     <link rel="icon" href="/tauke-receipt-icon.svg" type="image/svg+xml">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Tauke">

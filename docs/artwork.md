@@ -2,7 +2,7 @@
 
 The built-in ImageGen tool generated the counter still and the three-dish illustration sheet. Both have white backgrounds. The site blends the still into its cream background and lays live HTML over the screen. The sales data is fictional. The artwork illustrates a service situation and does not identify a particular hardware model.
 
-The optimised artwork is in `src/media/`. Sharp produced `counter-{768,1152,1536}.webp` at quality 86 and sliced the three square illustrations into `rice-{112,320}.webp`, `tea-{112,320}.webp` and `ice-{112,320}.webp` at quality 84. The 1200 × 630 JPEG in `public/tauke-receipt-social.jpg` is a fresh composition of the homepage hero with the approved receipt lockup.
+The optimised artwork is in `src/media/`. Sharp produced `counter-{768,1152,1536}.webp` at quality 86 and sliced the three square illustrations into `rice-{112,320}.webp`, `tea-{112,320}.webp` and `ice-{112,320}.webp` at quality 84. The 1200 × 630 JPEG in `public/tauke-forest-social.jpg` is a fresh composition of the homepage hero with the approved receipt lockup.
 
 The header and footer use the selected `Tauke-Receipt-Logo(1).svg` as a static lockup. The favicon and register use the selected `Tauke-Receipt-Icon(1).svg`. Their geometry and green/mint fills are unchanged; the register adds a light backing for contrast. Fraunces and DM Sans Latin subsets were produced with fontTools from Fontsource variable releases 5.3.2 and 5.3.1. The font licences ship in `public/licenses/`.
 
@@ -19,3 +19,5 @@ The header and footer use the selected `Tauke-Receipt-Logo(1).svg` as a static l
 > LEFT THIRD: serving of nasi lemak on a round white plate with a green banana leaf, dome of white rice topped with a little sprig, boiled egg half with yellow yolk, cucumber slices, fried chicken drumstick, red sambal. MIDDLE THIRD: full glass handled mug of amber orange teh ais with ice cubes and a red straw. RIGHT THIRD: classic cendol dessert in a vintage fluted glass footed bowl, a snowy white mound of ice with brown gula melaka, green cendol jelly strands and red beans.
 >
 > Artwork style: Bold and charming hand inked authentic vintage menu illustration, slightly imperfect dark brown expressive contour outlines and vibrant flat gouache spot colours, subtle dry brush texture like a screenprint. Rich greens, red, orange, cream, deep brown. Simplified enough for small icons, fun, gourmet, very appetizing. Small grounded ink marks under each. No other elements, no utensils, NO text, labels, letters, logos, dividers or watermark, no grey shadows or coloured backgrounds. NOT photos.
+
+The forest and paper palette carries the logo’s green into the register, kitchen examples and navigation. Mint distinguishes selected states; amber still means unpaid. The register and food images themselves are unchanged.

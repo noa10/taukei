@@ -28,11 +28,11 @@ test('every page shows both accessible home links, the selected favicon and the 
     assert.equal((html.match(/aria-label="Tauke home"/g) || []).length, 2)
     assert.equal((html.match(/src="\/src\/media\/tauke-receipt-logo\.svg"/g) || []).length, 2)
     assert.match(html, /rel="icon" href="\/tauke-receipt-icon\.svg" type="image\/svg\+xml"/)
-    assert.ok(html.includes('property="og:image" content="' + new URL('tauke-receipt-social.jpg', config.canonical).href + '"'))
+    assert.ok(html.includes('property="og:image" content="' + new URL('tauke-forest-social.jpg', config.canonical).href + '"'))
     assert.doesNotMatch(html, /favicon\.svg|wordmark\.svg|tauke-counter\.jpg/)
     if (route === '/') assert.match(html, /class="rail">\s*<img src="\/tauke-receipt-icon\.svg"/)
   }
-  const photo = read('public/tauke-receipt-social.jpg')
+  const photo = read('public/tauke-forest-social.jpg')
   assert.equal(photo.readUInt16BE(0), 0xffd8)
   assert.equal(photo.readUInt16BE(photo.length - 2), 0xffd9)
 })
