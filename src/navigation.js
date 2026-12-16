@@ -33,9 +33,19 @@ document.addEventListener('keydown', e => {
   }
 })
 
-const offline = document.querySelector('#offline')
+const offlineAnswer = document.querySelector('#offline')
+const offline = offlineAnswer.closest('details')
+// The fragment lives inside the answer so supporting browsers can open it without JS.
+// Open before local navigation as a fallback, including when the hash is already set.
+document.querySelector('a[href="#offline"]').addEventListener('click', e => {
+  if (!e.defaultPrevented && e.button === 0 && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+    offline.open = true
+  }
+})
 function revealAnswer() {
-  if (location.hash === '#offline') offline.open = true
+  if (location.hash !== '#offline' || offline.open) return
+  offline.open = true
+  offlineAnswer.scrollIntoView({ block: 'start' })
 }
 window.addEventListener('hashchange', revealAnswer)
 revealAnswer()

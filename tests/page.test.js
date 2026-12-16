@@ -26,6 +26,12 @@ test('removing the number gives all three placements a primary email action', ()
   assert.throws(() => build({ whatsapp: '+60 1234' }), /digits only/)
 })
 
+test('the offline link points into the answer instead of the disclosure itself', () => {
+  const page = build()
+  assert.ok(links(page).includes('#offline'))
+  assert.match(page, /<details>\s*<summary>[^<]*<\/summary>\s*<p id="offline" tabindex="-1">/)
+})
+
 test('five static scenes, three receipts and matching totals are present before JS runs', () => {
   const page = build()
   assert.doesNotMatch(page, /{{/)

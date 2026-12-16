@@ -116,6 +116,8 @@ details a,.address { text-decoration: underline; text-underline-offset: .22em; }
 #faq .wrap { grid-template-columns: 38% 1fr; }
 #faq summary { font-size: clamp(18px, 1.45vw, 22px); }
 #faq details:first-child { border-top: 1px solid #d0c9bd; }
+/* Leave the question visible above its linked answer and below the sticky header. */
+#offline { scroll-margin-block-start: 7rem; }
 .closing { padding: var(--spacing-section) var(--spacing-gutter); }
 .closing .actions { justify-content: center; margin-top: 2em; }
 footer { border-top: 1px solid var(--line); padding-block: 2.5em; }
