@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en-MY">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tauke — Restaurant POS for Malaysian restaurants and cafés</title>
+    <meta name="description" content="Run your counter, table QR orders, kitchen tickets and sales reports with Tauke. See how one lunch service works and ask for a restaurant POS quote.">
+    <link rel="canonical" href="{{canonical}}">
+    <meta name="theme-color" content="#FAF6ED">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tauke">
+    <meta property="og:url" content="{{canonical}}">
+    <meta property="og:title" content="Tauke — Restaurant POS for Malaysia">
+    <meta property="og:description" content="Follow a lunch order from the first table scan to the last receipt.">
+    <meta property="og:image" content="{{canonical}}tauke-counter.jpg">
+    <meta property="og:image:alt" content="The Tauke register showing three Table 5 orders totalling RM85.">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" href="/src/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/src/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/src/style.css">
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="sticky top-0 z-30">
+      <div class="wrap flex items-center justify-between">
+        <a class="logo" href="#top" aria-label="Tauke home">{{logo}}</a>
+        <nav aria-label="Main" id="links">
+          <a href="#how">How it works</a>
+          <a href="#features">Features</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        {{primary}}
+        <button type="button" aria-label="Menu" aria-expanded="false" aria-controls="links" hidden>{{icon-menu}}</button>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero wrap grid items-center" aria-labelledby="headline">
+        <div class="intro">
+          <h1 id="headline">From the first<br> order to the<br> last receipt.</h1>
+          <p>Tauke connects your counter, table QR orders, kitchen tickets and sales reports in one restaurant POS.</p>
+          {{actions}}
+        </div>
+        <figure class="counter relative" role="img" aria-label="Illustrative Tauke register for Table 5. Four nasi lemak ayam for RM60, three teh ais for RM15 and two cendol for RM10. Three orders unpaid, total due RM85.">
+          <img class="hardware" src="/src/media/counter-1152.webp" alt="" width="1536" height="1024"
+            sizes="(max-width: 899px) min(99vw, 640px), (min-width: 1500px) 800px, 55vw"
+            srcset="/src/media/counter-768.webp 768w, /src/media/counter-1152.webp 1152w, /src/media/counter-1536.webp 1536w"
+            fetchpriority="high">
+          <div class="register" aria-hidden="true">{{screen}}</div>
+          <svg class="rays" viewBox="0 0 70 72" fill="currentColor" aria-hidden="true">
+            <path d="M11 59C8 54 30 45 68 48Q76 53 64 55C29 57 14 64 11 59ZM7 43C2 38 34 3 43 8Q49 11 40 19L13 42Q10 45 7 43ZM14 66Q25 62 48 69Q50 73 41 72L15 70Q10 69 14 66Z"/>
+          </svg>
+        </figure>
+        <a class="follow inline-flex items-center" href="#how"><span>{{icon-down}}</span>Follow Table 5</a>
+      </section>
+
+      <div class="tiles" aria-hidden="true"></div>
+      <section class="story" id="how" aria-labelledby="story-title">
+        <div class="wrap">
+          <div class="story-intro text-center mx-auto">
+            <h2 id="story-title">Three rounds of orders. One table.<br> What’s still unpaid?</h2>
+            <p>Follow Table 5 through lunch. All orders and sales shown here are examples.</p>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <div class="caption">
+                <span class="round">01</span>
+                <h3>At the table</h3>
+                <p>Four friends scan the QR code at Table 5. The menu opens in their browser. They order four plates of nasi lemak ayam for RM60 without installing an app.</p>
+              </div>
+              <div class="scene" role="img" aria-label="Table 5’s mobile menu shows four nasi lemak ayam at RM15 each.">
+                <div class="phone menu-preview">
+                  <div class="bar">Table 5 {{icon-bag}}</div>
+                  {{food-rice}}
+                  <b>Nasi lemak ayam</b>
+                  <div class="line">RM15.00 each <b>× 4</b></div>
+                  <div class="band">Place order <b>RM60.00</b></div>
+                </div>
+              </div>
+            </article>
+            <article class="step">
+              <div class="caption">
+                <span class="round">02</span>
+                <h3>In the kitchen</h3>
+                <p>The ticket appears on the kitchen screen straight away, even while Table 5 is unpaid. On paid tickets, staff can mark the order as preparing, then ready for handoff.</p>
+              </div>
+              <div class="scene" role="img" aria-label="Kitchen queue. Table 5 is unpaid and visible. A separate paid takeaway ticket shows the preparation and ready stages.">
+                <div class="panel kitchen">
+                  <div class="bar">Kitchen queue {{icon-kitchen}}</div>
+                  <div class="ticket">
+                    <div class="line"><b>#104 · Table 5</b><span class="unpaid">Unpaid</span></div>
+                    <p>4 × Nasi lemak ayam</p><small>Received at 12:08 PM</small>
+                  </div>
+                  <div class="ticket">
+                    <div class="line"><b>#103 · Takeaway</b><span class="paid">Paid</span></div>
+                    <p>1 × Nasi lemak ayam · RM15</p>
+                    <div class="progression"><span>Preparing</span>{{icon-right}}<span>Ready</span></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="step">
+              <div class="caption">
+                <span class="round">03</span>
+                <h3>Another round</h3>
+                <p>Three teh ais add RM15. Two bowls of cendol add another RM10. The cashier can see all three unpaid orders under Table 5.</p>
+              </div>
+              <div class="scene" role="img" aria-label="Table 5 has three unpaid orders totalling RM85.">
+                <div class="panel register-detail">{{bill}}</div>
+              </div>
+            </article>
+            <article class="step">
+              <div class="caption">
+                <span class="round">04</span>
+                <h3>At the counter</h3>
+                <p>One friend pays RM85 in cash. The cashier settles all three tickets together. Each order keeps its own receipt.</p>
+              </div>
+              <div class="scene" role="img" aria-label="Cash payment of RM85 received. Individual paid receipts for orders 104, 105 and 106.">
+                <div class="settlement">
+                  <div class="panel text-center">
+                    <span class="tick">{{icon-check}}</span>
+                    <b>Table 5 paid in full</b><strong>RM85.00</strong>
+                    <p>Cash received · 3 orders</p>
+                  </div>
+                  <div class="receipts flex justify-center">{{receipts}}</div>
+                </div>
+              </div>
+            </article>
+            <article class="step">
+              <div class="caption">
+                <span class="round">05</span>
+                <h3>Closing the day</h3>
+                <p>On their phone, the owner sees three paid orders. Together, they’ve added RM85 to the day’s sales.</p>
+              </div>
+              <div class="scene" role="img" aria-label="Today’s sales on the owner’s phone include RM85 from three paid orders.">
+                <div class="phone owner">
+                  <div class="bar">Today’s sales {{icon-reports}}</div>
+                  <div class="sale">Table 5<strong>+ RM85.00</strong>3 paid orders</div>
+                  <div class="line">#104 <b>RM60.00</b></div>
+                  <div class="line">#105 <b>RM15.00</b></div>
+                  <div class="line">#106 <b>RM10.00</b></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="features wrap" aria-labelledby="features-title">
+        <h2 class="text-center" id="features-title">Explore Tauke</h2>
+        <article class="feature">
+          <div class="sample" role="img" aria-label="Tables view showing open and occupied tables, with RM85 due on Table 5.">
+            <div class="panel floor">
+              <div class="bar">{{icon-tables}} Dine-in <span>Takeaway</span></div>
+              <div class="floor-grid">
+                <div>1<small>Open</small></div><div>2<small>Open</small></div><div>3<small>Open</small></div>
+                <div>4<small>Open</small></div><div class="occupied">5<small>RM85.00</small></div><div>6<small>Open</small></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3>Run service</h3>
+            <p>Switch between takeaway and dine-in at the counter. See which tables are occupied and send orders from the register or a table QR code to the kitchen.</p>
+            <details><summary>Kitchen screens, printers and offline sales</summary>
+              <p>Use a kitchen display or print dockets and receipts with compatible thermal printers. A prepared register can record certain new cash sales during an outage. <a href="#offline">See what works offline.</a></p>
+            </details>
+          </div>
+        </article>
+        <article class="feature">
+          <div class="sample" role="img" aria-label="A restaurant’s own ordering site with pickup selected and a nasi lemak ayam menu item.">
+            <div class="panel shop">
+              <div class="bar">{{icon-bag}} Lunch menu</div>
+              <div class="options"><b>Pickup</b> Delivery</div>
+              <div class="line"><div><b>Nasi lemak ayam</b><small>RM15.00</small></div>{{food-rice}}</div>
+            </div>
+          </div>
+          <div>
+            <h3>Take direct orders</h3>
+            <p>Give regulars a website with your name and menu. They can order ahead for pickup, track orders and check past purchases from their account.</p>
+            <details><summary>Delivery, bulk orders and a customer app</summary>
+              <p>Add delivery where available. Review large order enquiries with the customer before confirming. A dedicated customer app is a separate project.</p>
+            </details>
+          </div>
+        </article>
+        <article class="feature">
+          <div class="sample" role="img" aria-label="Menu management with teh ais available and cendol marked sold out.">
+            <div class="panel manage">
+              <div class="bar">Menu availability {{icon-bell}}</div>
+              <div class="line">{{food-tea}}<b>Teh ais</b><span class="paid">Available</span></div>
+              <div class="line">{{food-ice}}<b>Cendol</b><span class="unpaid">Sold out</span></div>
+            </div>
+          </div>
+          <div>
+            <h3>Manage the restaurant</h3>
+            <p>Out of cendol? Mark it sold out. Change prices, offer extras and set up promotions without reprinting the menu.</p>
+            <details><summary>Staff permissions and merchant controls</summary>
+              <p>Give staff access based on their roles. Use the merchant app to manage orders and choose which registered devices receive new order alerts.</p>
+            </details>
+          </div>
+        </article>
+        <article class="feature">
+          <div class="sample" role="img" aria-label="Sample revenue of RM100 includes RM85 from the three web orders at Table 5 and RM15 from the counter takeaway. Top item is nasi lemak ayam.">
+            <div class="panel reports">
+              <div class="bar">Sales report <span>{{icon-calendar}} Today</span></div>
+              <small>Revenue</small><strong>RM100.00</strong>
+              <div class="line">Web <b>3 orders</b></div>
+              <div class="line">Counter POS <b>1 order</b></div>
+              <div class="line">Top item <b>Nasi lemak ayam</b></div>
+            </div>
+          </div>
+          <div>
+            <h3>Close the day</h3>
+            <p>Check payments against the till. Review revenue for the dates you choose, see how many orders came through each channel and spot your best-selling dishes.</p>
+            <details><summary>Payment checks and CSV exports</summary>
+              <p>In this example, Table 5’s three QR orders count as web orders. Their RM85 plus the RM15 takeaway makes RM100 for the day.</p>
+              <p>Compare recorded payments with your cash and payment provider records. Export the sales data as a CSV for your accounts.</p>
+            </details>
+          </div>
+        </article>
+      </section>
+
+      <section id="faq" aria-labelledby="faq-title">
+        <div class="wrap grid">
+          <h2 id="faq-title">Setup &amp; FAQ</h2>
+          <div>
+            <details><summary>Can I use my existing equipment?</summary>
+              <p>Tell us which counter devices and printers you have. We’ll check compatibility, including support for network ESC/POS thermal printers, and plan a test print for receipts and kitchen tickets.</p>
+            </details>
+            <details><summary>Do guests need an app to order at the table?</summary>
+              <p>No. Guests scan the table’s QR code and order in their browser without signing in. Each new order stays linked to that table.</p>
+            </details>
+            <details><summary>How do payments work?</summary>
+              <p>Take cash or use a configured QR option at the counter. For table payments by DuitNow QR, the guest’s confirmation can mark an order paid. Staff must still check that the funds reached the restaurant’s account.</p>
+              <p>Online card payments through Stripe and FPX through Billplz need merchant accounts, approval and setup. We’ll check which payment methods fit your restaurant.</p>
+            </details>
+            <details id="offline"><summary>What happens if the internet goes down?</summary>
+              <p>Sign in and cache the menu, prices and tables while online. A prepared register can record new cash takeaway sales and new cash dine-in sales for known cached tables. Check table availability in person.</p>
+              <p>Wait for the register to save the order locally before collecting cash. Existing bills, table changes, electronic payments, bookings and live updates need a connection. Once back online, let pending sales sync and check them against the cash you collected.</p>
+            </details>
+            <details><summary>Can I connect delivery services?</summary>
+              <p>Lalamove booking needs setup and depends on coverage and driver availability. GrabFood integration is available where supported, subject to partner approval and configuration.</p>
+            </details>
+            <details><summary>How do I get a quote?</summary>
+              <p>Each setup covers one restaurant. {{channel}} with your table count, equipment and how you take orders. We’ll walk through what you need and prepare a quote.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <div class="tiles" aria-hidden="true"></div>
+      <section class="closing text-center" aria-labelledby="contact-title">
+        <h2 id="contact-title">Let’s talk about your restaurant</h2>
+        <p>Discuss your setup, request a quote or arrange a demo {{contact}}.</p>
+        {{actions}}
+      </section>
+    </main>
+    <footer class="wrap flex items-center justify-between">
+      <a class="logo" href="#top" aria-label="Tauke home">{{logo}}</a>
+      {{address}}
+    </footer>
+  </body>
+</html>
