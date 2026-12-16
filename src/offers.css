@@ -139,6 +139,12 @@
 .scope-sheet,.sales-paper { min-width: 0; background: var(--color-paper); border: 1px solid var(--line); border-radius: 16px; padding: clamp(1.15rem, 2.7vw, 2.2rem); }
 .scope-core { border-top: .32rem solid var(--color-pandan); background: var(--sage-light); }
 .inclusion-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(1rem, 2.6vw, 2.2rem); }
+@media (min-width: 930px) {
+  .setup-scope { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (min-width: 621px) and (max-width: 929px) {
+  .setup-scope .scope-approval { grid-column: 1 / -1; }
+}
 .tick-list,.plain-list { list-style: none; margin: .95rem 0 0; padding: 0; }
 .tick-list li,.plain-list li { position: relative; padding: .56rem 0; border-bottom: 1px solid var(--line); font-size: 1.01rem; line-height: 1.4; color: var(--body-ink); }
 .tick-list li { padding-left: 1.45em; }
