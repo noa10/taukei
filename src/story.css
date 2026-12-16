@@ -155,7 +155,9 @@ footer .logo { font-size: .86em; }
 }
 
 @media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
+  @supports (animation-timeline: view()) and (overflow: clip) {
+    /* Keep clipping without making each scene a separate scroll container. */
+    .scene { overflow: clip; }
     .scene > * {
       animation: arrival linear both;
       animation-timeline: view();
