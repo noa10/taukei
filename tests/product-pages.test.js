@@ -10,8 +10,8 @@ const site = new Map(Object.entries(pages).map(([route, page]) => [
   render(readFileSync(new URL('../' + page.file, import.meta.url), 'utf8'), config, route),
 ]))
 
-test('all five static entry pages have unique titles, descriptions and canonical URLs', () => {
-  assert.equal(site.size, 5)
+test('all six static entry pages have unique titles, descriptions and canonical URLs', () => {
+  assert.equal(site.size, 6)
   const titles = new Set(), descriptions = new Set()
   for (const [route, html] of site) {
     assert.doesNotMatch(html, /{{/)
@@ -21,8 +21,8 @@ test('all five static entry pages have unique titles, descriptions and canonical
     descriptions.add(html.match(/name="description" content="([^"]*)"/)?.[1])
     assert.ok(html.includes('<link rel="canonical" href="' + new URL(route, config.canonical).href + '">'))
   }
-  assert.equal(titles.size, 5)
-  assert.equal(descriptions.size, 5)
+  assert.equal(titles.size, 6)
+  assert.equal(descriptions.size, 6)
   assert(!titles.has(undefined) && !descriptions.has(undefined))
 })
 

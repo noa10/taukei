@@ -52,7 +52,7 @@ test('setup separates the core, optional work and gated providers', () => {
     else assert.doesNotMatch(content, /\b(?:FPX|Lalamove|GrabFood)\b/)
   }
   assert.match(page, /sample orders on the tills and phones your team will use/)
-  assert.deepEqual(Object.keys(pages).sort(), ['/','/counter-table/','/direct-ordering/','/kitchen-reports/','/setup/'])
+  assert.deepEqual(Object.keys(pages).sort(), ['/','/counter-table/','/design-language/','/direct-ordering/','/kitchen-reports/','/setup/'])
 })
 
 test('direct ordering separates restaurant-owned checkout from courier delivery and fees', () => {

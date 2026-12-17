@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-MY">
+  <head>
+    {{head}}
+    <link rel="stylesheet" href="/src/design-language.css">
+  </head>
+  <body id="top" class="design-page">
+    {{header}}
+    <main id="main" tabindex="-1">
+      <section class="design-hero" aria-labelledby="design-title">
+        <div class="wrap design-hero-inner">
+          <div><p class="design-label">Tauke design language</p>
+          <h1 id="design-title">Designed for the lunch rush.</h1>
+          <p>Warm enough to feel like your local counter. Clear enough to use in the middle of service.</p></div>
+          <figure class="design-brand-plate"><img src="/src/media/tauke-receipt-logo.svg" alt="Tauke receipt wordmark" width="1908" height="466"><figcaption>Pandan ink, mint receipt and a paper backdrop.</figcaption></figure>
+        </div>
+      </section>
+
+      <nav class="wrap design-index" aria-label="On this page">
+        <a href="#foundations">Foundations</a><a href="#color">Color</a><a href="#typography">Typography</a><a href="#components">Components</a><a href="#motion">Motion</a><a href="#content">Content</a>
+      </nav>
+
+      <section id="foundations" class="wrap design-section" aria-labelledby="foundations-title">
+        <header class="design-section-head"><h2 id="foundations-title">Show the work</h2><p>A useful design makes the next step obvious, from ordering at the table to settling the bill.</p></header>
+        <div class="design-grid design-three">
+          <article class="design-card"><h3>Start with the restaurant</h3><p>Show a dish, a ticket or a receipt. Explain the job before introducing the software.</p></article>
+          <article class="design-card"><h3>Make it readable at rest</h3><p>Motion connects steps. It never carries the only copy, status or way to continue.</p></article>
+          <article class="design-card"><h3>Use the receipt mark</h3><p>Keep the original colors and proportions. Use the icon when the wordmark won't fit.</p></article>
+        </div>
+      </section>
+
+      <section id="color" class="design-tint" aria-labelledby="color-title"><div class="wrap design-section">
+        <header class="design-section-head"><h2 id="color-title">Pandan, mint and paper</h2><p>Use pandan for the main action, paper for the working surface and mint to draw attention. Always name a status in text.</p></header>
+        <ul class="design-grid design-swatches" role="list">
+          <li class="design-card"><div class="design-swatch" style="background:var(--color-cream)" aria-hidden="true"></div><h3>Cream</h3><code>#FAF7ED</code><p>Page background</p></li>
+          <li class="design-card"><div class="design-swatch" style="background:var(--color-ink)" aria-hidden="true"></div><h3>Ink</h3><code>#092718</code><p>Strong text</p></li>
+          <li class="design-card"><div class="design-swatch" style="background:var(--color-pandan)" aria-hidden="true"></div><h3>Pandan</h3><code>#005A35</code><p>Primary actions</p></li>
+          <li class="design-card"><div class="design-swatch" style="background:var(--color-mint)" aria-hidden="true"></div><h3>Mint</h3><code>#72F3AE</code><p>Accent</p></li>
+          <li class="design-card"><div class="design-swatch" style="background:var(--color-paper)" aria-hidden="true"></div><h3>Paper</h3><code>#FFFEFA</code><p>Cards and tickets</p></li>
+          <li class="design-card"><div class="design-swatch" style="background:var(--color-sage)" aria-hidden="true"></div><h3>Sage</h3><code>#E6EFE5</code><p>Supporting areas</p></li>
+        </ul>
+      </div></section>
+
+      <section id="typography" class="wrap design-section" aria-labelledby="type-title">
+        <header class="design-section-head"><h2 id="type-title">Two voices, one shift</h2><p>Fraunces brings warmth to headlines. DM Sans keeps menus, tickets and controls easy to read.</p></header>
+        <div class="design-grid design-two">
+          <article class="design-card"><h3>Fraunces · Display</h3><p class="design-fraunces">From first order to last receipt.</p><p>575 weight · Short, sentence-case headings</p></article>
+          <article class="design-card"><h3>DM Sans · UI</h3><p class="design-sans">Table 5 · RM85.00</p><p>400–800 weight · Body text, amounts, labels and buttons</p></article>
+        </div>
+      </section>
+
+      <section id="components" class="design-tint" aria-labelledby="components-title"><div class="wrap design-section">
+        <header class="design-section-head"><h2 id="components-title">Pieces you can reuse</h2><p>Reuse the site’s real buttons, status labels and disclosure. These samples are functional and use the same shared styles.</p></header>
+        <div class="design-grid design-two">
+          <article class="design-card"><h3>Actions</h3><div class="design-actions"><a class="action primary" href="/#how">See Tauke in action</a><a class="action secondary" href="/setup/">Explore setup</a></div><p><a class="text-link" href="/direct-ordering/">Learn about direct ordering</a></p></article>
+          <article class="design-card"><h3>Status and disclosure</h3><div class="design-actions"><span class="delivery-status" data-status="supported">Supported now</span><span class="delivery-status" data-status="courier">Direct delivery</span><span class="delivery-status" data-status="planned">Planned</span></div><details><summary>What does planned mean?</summary><p>It’s on the roadmap and isn’t available for setup today.</p></details></article>
+        </div>
+      </div></section>
+
+      <section id="motion" class="wrap design-section" aria-labelledby="motion-title">
+        <header class="design-section-head"><h2 id="motion-title">Follow the scroll</h2><p>Move the story forward as the visitor scrolls down. Hold the frame at rest and rewind on the way back up.</p></header>
+        <div class="design-grid design-two">
+          <article class="design-card"><h3>Make the handoff visible</h3><p>Show the order moving from the guest to the kitchen. Keep the real POS capture legible; move its frame, not its pixels.</p><p><a class="text-link" href="/#how">Watch the Table 5 story</a></p></article>
+          <article class="design-card"><h3>Keep the controls native</h3><p>Touch and keyboard stay native. Reduced motion and no-JavaScript readers still get the whole story. Use the shared navigation and check fragment landing at mobile and desktop widths.</p></article>
+        </div>
+      </section>
+
+      <section id="content" class="design-tint" aria-labelledby="content-title"><div class="wrap design-section">
+        <header class="design-section-head"><h2 id="content-title">Keep the proof honest</h2><p>Use plain labels and show what the product does without implying an integration, payment or customer rollout that hasn’t happened.</p></header>
+        <div class="design-grid design-two">
+          <article class="design-card"><h3>Label the evidence</h3><p>Use genuine screen captures with fictional data. Mark restaurant scenes as illustrative, and don’t use live orders or guest records.</p></article>
+          <article class="design-card"><h3>Separate current from planned</h3><p>GrabFood is supported with approval and setup. Lalamove is a direct-order courier. foodpanda and ShopeeFood are planned.</p><p><a class="text-link" href="/direct-ordering/#delivery-platforms">See the delivery status examples</a></p></article>
+        </div>
+      </div></section>
+      {{closing}}
+    </main>
+    {{footer}}
+  </body>
+</html>

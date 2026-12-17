@@ -75,7 +75,7 @@ export function layout(config, route, contact, logo) {
         </div>
         <nav class="footer-nav" aria-label="Explore Tauke">
           <div><span>Product</span>${productRoutes.map(path => productLink(path, route)).join('')}</div>
-          <div><span>Planning</span>${productLink('/setup/', route)}<a href="/#faq">FAQ</a><a href="/#how">Follow Table 5</a></div>
+          <div><span>Planning</span>${productLink('/setup/', route)}<a href="/#faq">FAQ</a><a href="/#how">Follow Table 5</a>${productLink('/design-language/', route)}</div>
         </nav>
       </div>
     </footer>`,

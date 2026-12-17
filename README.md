@@ -25,6 +25,7 @@ Edit [site.config.js](site.config.js) and rebuild. Set `whatsapp` to internation
 | /direct-ordering/ | How can guests order ahead from my own website? |
 | /kitchen-reports/ | What can staff see during service, and what can I check after closing? |
 | /setup/ | What is part of the core setup and what needs to be scoped separately? |
+| /design-language/ | What are Tauke’s brand, layout and interaction rules? See also [design.md](design.md). |
 
 Vite outputs one static HTML file per URL. Serve the output at the domain root with directory index support for the nested URLs above; the site does not need an SPA rewrite. Open the direct URLs with npm run preview and check page titles, Product and Setup navigation, the offline FAQ deep link, and the illustrated order examples. Unit tests cover every route, shared contact links and the email-only fallback.
 

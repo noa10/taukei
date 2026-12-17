@@ -26,7 +26,7 @@ test('every page shows both accessible home links, the selected favicon and the 
   for (const [route, info] of Object.entries(pages)) {
     const html = render(read(info.file).toString('utf8'), config, route)
     assert.equal((html.match(/aria-label="Tauke home"/g) || []).length, 2)
-    assert.equal((html.match(/src="\/src\/media\/tauke-receipt-logo\.svg"/g) || []).length, 2)
+    assert.equal((html.match(/src="\/src\/media\/tauke-receipt-logo\.svg"/g) || []).length, route === "/design-language/" ? 3 : 2)
     assert.match(html, /rel="icon" href="\/tauke-receipt-icon\.svg" type="image\/svg\+xml"/)
     assert.ok(html.includes('property="og:image" content="' + new URL('tauke-forest-social.jpg', config.canonical).href + '"'))
     assert.doesNotMatch(html, /favicon\.svg|wordmark\.svg|tauke-counter\.jpg/)

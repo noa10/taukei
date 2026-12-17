@@ -1,0 +1,33 @@
+/* The guide uses the product site's existing tokens and controls. */
+.design-hero { background: var(--forest-dark); color: var(--color-paper); padding-block: var(--spacing-section); }
+.design-hero-inner { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(1.5rem,6vw,6rem); align-items: center; }
+.design-label { color: var(--color-mint); font-weight: 750; }
+.design-hero h1 { font-size: clamp(2.9rem,6.1vw,6rem); margin-block: .17em .25em; text-wrap: balance; }
+.design-hero p:not(.design-label) { color: var(--color-paper); max-width: 35ch; }
+.design-brand-plate { background: var(--color-paper); color: var(--color-ink); border-radius: 20px; padding: clamp(1.4rem,4vw,4rem); display: grid; place-items: center; gap: 1.15rem; text-align: center; margin: 0; }
+.design-brand-plate img { width: min(100%,330px); height: auto; }
+.design-brand-plate figcaption { color: var(--body-ink); }
+.design-index { display: flex; flex-wrap: wrap; gap: .35rem 1.4rem; padding-block: .8rem; border-bottom: 1px solid var(--line-strong); }
+.design-index a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .23em; font-weight: 680; }
+.design-section { padding-block: clamp(3rem,6vw,6rem); }
+.design-section-head { display: grid; grid-template-columns: 1.15fr .85fr; align-items: end; gap: clamp(.8rem,4vw,3.5rem); margin-bottom: clamp(1.65rem,3.5vw,3rem); }
+.design-section-head h2 { font-size: clamp(2.25rem,4.5vw,4rem); text-wrap: balance; }
+.design-section-head p { max-width: 42ch; }
+.design-tint { background: var(--color-sage); }
+.design-grid { display: grid; gap: 1rem; list-style: none; padding: 0; }
+.design-three { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.design-two { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.design-swatches { grid-template-columns: repeat(6,minmax(0,1fr)); }
+.design-card { min-width: 0; background: var(--color-paper); border: 1px solid var(--line); border-radius: 16px; padding: clamp(1rem,2vw,1.55rem); }
+.design-card h3 { font-size: clamp(1.4rem,2.45vw,2.1rem); margin: 0; }
+.design-card p { font-size: 1rem; margin-top: .66rem; }
+.design-card .design-fraunces { font: 575 clamp(1.75rem,3vw,2.9rem)/1.06 var(--font-serif); color: var(--color-ink); }
+.design-card .design-sans { font: 680 clamp(1.35rem,2.5vw,2rem)/1.25 var(--font-sans); color: var(--color-ink); font-variant-numeric: tabular-nums; }
+.design-swatches h3 { font-size: 1.35rem; }
+.design-swatches code { display: block; color: var(--body-ink); margin-top: .28rem; }
+.design-swatch { height: clamp(2.7rem,7vw,5rem); border: 1px solid var(--line); border-radius: 8px; margin-bottom: .85rem; }
+.design-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: .8rem; }
+.design-card details { margin-top: 1rem; }
+@media (max-width: 60rem) { .design-swatches { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (max-width: 46rem) { .design-hero-inner,.design-section-head { grid-template-columns: minmax(0,1fr); } .design-three { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 36rem) { .design-two { grid-template-columns: minmax(0,1fr); } .design-swatches { grid-template-columns: repeat(2,minmax(0,1fr)); } }

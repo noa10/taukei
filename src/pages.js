@@ -30,6 +30,12 @@ export const pages = {
     title: 'What’s Included & How Setup Works | Tauke',
     description: 'See the core Tauke restaurant setup, optional ordering channels and hardware, and what to prepare for a quote and a trial service.',
   },
+  '/design-language/': {
+    file: 'design-language/index.html',
+    label: 'Design language',
+    title: 'Tauke Design Language | Tauke',
+    description: 'Explore the Tauke brand, palette, typography, reusable components, motion and content guidelines.',
+  },
 }
 
 export const productRoutes = ['/counter-table/', '/direct-ordering/', '/kitchen-reports/']
