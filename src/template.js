@@ -69,6 +69,9 @@ export function render(html, config, route = '/') {
     ...layout(config, route, contact, logo),
     logo,
     bill,
+    'ticket-lines': orders.map(o => `<div class="pos-row"><span>${o.qty} × ${o.item}</span><span class="pos-amount">RM${o.amount}.00</span></div>`).join(''),
+    'kitchen-lines': orders.map(o => `<div class="pos-row"><span>#${o.id} · ${o.qty} × ${o.item}</span><small>${o.time} PM</small></div>`).join(''),
+    'ticket-total': `RM${total}.00`,
     'delivery-platforms': deliveryCards,
     receipts: orders.map(o => `<div class="slip"><b>Table 5</b><span>#${o.id}</span><strong>RM${o.amount}.00</strong>Paid</div>`).join(''),
   }

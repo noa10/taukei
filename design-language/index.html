@@ -3,75 +3,397 @@
   <head>
     {{head}}
     <link rel="stylesheet" href="/src/design-language.css">
+    <script type="module" src="/src/design-language.js"></script>
   </head>
   <body id="top" class="design-page">
     {{header}}
     <main id="main" tabindex="-1">
-      <section class="design-hero" aria-labelledby="design-title">
-        <div class="wrap design-hero-inner">
-          <div><p class="design-label">Tauke design language</p>
-          <h1 id="design-title">Designed for the lunch rush.</h1>
-          <p>Warm enough to feel like your local counter. Clear enough to use in the middle of service.</p></div>
-          <figure class="design-brand-plate"><a class="brand-motion" href="/" aria-label="Tauke homepage, logo motion example"><img src="/src/media/tauke-receipt-logo.svg" alt="" width="1908" height="466"></a><figcaption>Hover over the wordmark or focus it with Tab to see its lift.</figcaption></figure>
+      <section class="design-hero guide-dark" aria-labelledby="design-title">
+        <div class="wrap guide-pair">
+          <div>
+            <p class="guide-label">Tauke design language · v1.0</p>
+            <h1 id="design-title">Designed for <span>the lunch rush.</span></h1>
+            <p class="guide-intro">One visual language for the website and the POS, from the first order at Table 5 to the last receipt.</p>
+            <dl class="guide-facts">
+              <div><dt>Typefaces</dt><dd>2</dd></div>
+              <div><dt>Core colours</dt><dd>6</dd></div>
+              <div><dt>Spacing unit</dt><dd>4px</dd></div>
+              <div><dt>POS target</dt><dd>48px</dd></div>
+            </dl>
+          </div>
+          <figure class="guide-plate">
+            <figcaption>Specimen 001 · Display</figcaption>
+            <span aria-hidden="true">Aa</span>
+            <dl>
+              <div><dt>Face</dt><dd>Fraunces</dd></div>
+              <div><dt>Weight</dt><dd>575</dd></div>
+              <div><dt>Tracking</dt><dd>−0.031em</dd></div>
+            </dl>
+          </figure>
         </div>
       </section>
 
-      <nav class="wrap design-index" aria-label="On this page">
-        <a href="#foundations">Foundations</a><a href="#color">Color</a><a href="#typography">Typography</a><a href="#components">Components</a><a href="#motion">Motion</a><a href="#content">Content</a>
+      <nav class="design-index" aria-label="On this page">
+        <div class="wrap">
+          <span>Index</span>
+          <ol data-native-scroll>
+            <li><a href="#foundations"><span aria-hidden="true">01</span>Foundations</a></li>
+            <li><a href="#typography"><span aria-hidden="true">02</span>Typography</a></li>
+            <li><a href="#color"><span aria-hidden="true">03</span>Color</a></li>
+            <li><a href="#components"><span aria-hidden="true">04</span>Components</a></li>
+            <li><a href="#motion"><span aria-hidden="true">05</span>Motion</a></li>
+            <li><a href="#content"><span aria-hidden="true">06</span>Rules</a></li>
+          </ol>
+          <span>v1.0</span>
+        </div>
       </nav>
 
-      <section id="foundations" class="wrap design-section" aria-labelledby="foundations-title">
-        <header class="design-section-head"><h2 id="foundations-title">Show the work</h2><p>A useful design makes the next step obvious, from ordering at the table to settling the bill.</p></header>
-        <div class="design-grid design-three">
-          <article class="design-card"><h3>Start with the restaurant</h3><p>Show a dish, a ticket or a receipt. Explain the job before introducing the software.</p></article>
-          <article class="design-card"><h3>Make it readable at rest</h3><p>Motion connects steps. It never carries the only copy, status or way to continue.</p></article>
-          <article class="design-card"><h3>Use the receipt mark</h3><p>Keep the original colors and proportions. Use the icon when the wordmark won't fit.</p></article>
+      <section id="foundations" class="guide-section" aria-labelledby="foundations-title">
+        <div class="wrap">
+          <header class="design-section-head">
+            <span aria-hidden="true">01</span>
+            <div><h2 id="foundations-title">Foundations.</h2>
+              <p>Give a table number, an order and its total a predictable place. Leave enough space to tap the right action during service.</p>
+            </div>
+            <small>Identity · Space · Measure · Radius · Surfaces</small>
+          </header>
+          <div class="guide-identity">
+            <figure class="design-brand-plate">
+              <a class="brand-motion" href="/" aria-label="Tauke homepage, logo motion example">{{logo}}</a>
+            </figure>
+            <div>
+              <p class="guide-label">Identity · Receipt mark</p>
+              <h3>A ticket in the T.</h3>
+              <p>The torn edge of a kitchen ticket carries through to the receipt and the page dividers. Keep the original colours and proportions on a light surface.</p>
+              <p>Hover or focus the wordmark to see it lift. Use the icon when the full name won’t fit.</p>
+              <div class="guide-inline">
+                <img src="/tauke-receipt-icon.svg" width="44" height="44" alt="Tauke receipt icon">
+                <code>1 × 1</code><span>Icon</span><code>1908 × 466</code><span>Wordmark</span>
+              </div>
+            </div>
+          </div>
+          <div class="guide-grid">
+            <article>
+              <h3>Space</h3>
+              <dl class="guide-bars">
+                <div><dt>--pos-space-1</dt><dd style="--size:var(--pos-space-1)">4px</dd></div>
+                <div><dt>--pos-space-2</dt><dd style="--size:var(--pos-space-2)">8px</dd></div>
+                <div><dt>--pos-space-3</dt><dd style="--size:var(--pos-space-3)">12px</dd></div>
+                <div><dt>--pos-space-4</dt><dd style="--size:var(--pos-space-4)">16px</dd></div>
+                <div><dt>--pos-space-6</dt><dd style="--size:var(--pos-space-6)">24px</dd></div>
+              </dl>
+            </article>
+            <article class="guide-wide">
+              <h3>Measure</h3>
+              <div class="guide-measure" aria-hidden="true"><span>Menu</span><span>Ticket</span></div>
+              <p>Cap the website at 1320px. On a register, put the menu beside the ticket. At narrow widths, stack items above the total and keep the amount on one line.</p>
+              <code>Desktop gutter · clamp(24px, 6vw, 96px)</code>
+            </article>
+            <article>
+              <h3>Radius</h3>
+              <div class="guide-radii">
+                <span style="--r:var(--pos-radius)">8px<br>Field</span>
+                <span style="--r:var(--pos-panel)">16px<br>Ticket</span>
+                <span style="--r:var(--pos-pill)">100px<br>Action</span>
+              </div>
+            </article>
+            <article class="guide-wide">
+              <h3>Surfaces</h3>
+              <div class="guide-surfaces"><span>Cream canvas</span><div>Sage panel<div>Paper ticket</div></div></div>
+            </article>
+          </div>
         </div>
       </section>
 
-      <section id="color" class="design-tint" aria-labelledby="color-title"><div class="wrap design-section">
-        <header class="design-section-head"><h2 id="color-title">Pandan, mint and paper</h2><p>Use pandan for the main action, paper for the working surface and mint to draw attention. Always name a status in text.</p></header>
-        <ul class="design-grid design-swatches" role="list">
-          <li class="design-card"><div class="design-swatch" style="background:var(--color-cream)" aria-hidden="true"></div><h3>Cream</h3><code>#FAF7ED</code><p>Page background</p></li>
-          <li class="design-card"><div class="design-swatch" style="background:var(--color-ink)" aria-hidden="true"></div><h3>Ink</h3><code>#092718</code><p>Strong text</p></li>
-          <li class="design-card"><div class="design-swatch" style="background:var(--color-pandan)" aria-hidden="true"></div><h3>Pandan</h3><code>#005A35</code><p>Primary actions</p></li>
-          <li class="design-card"><div class="design-swatch" style="background:var(--color-mint)" aria-hidden="true"></div><h3>Mint</h3><code>#72F3AE</code><p>Accent</p></li>
-          <li class="design-card"><div class="design-swatch" style="background:var(--color-paper)" aria-hidden="true"></div><h3>Paper</h3><code>#FFFEFA</code><p>Cards and tickets</p></li>
-          <li class="design-card"><div class="design-swatch" style="background:var(--color-sage)" aria-hidden="true"></div><h3>Sage</h3><code>#E6EFE5</code><p>Supporting areas</p></li>
-        </ul>
-      </div></section>
-
-      <section id="typography" class="wrap design-section" aria-labelledby="type-title">
-        <header class="design-section-head"><h2 id="type-title">Two voices, one shift</h2><p>Fraunces brings warmth to headlines. DM Sans keeps menus, tickets and controls easy to read.</p></header>
-        <div class="design-grid design-two">
-          <article class="design-card"><h3>Fraunces · Display</h3><p class="design-fraunces">From first order to last receipt.</p><p>575 weight · Short, sentence-case headings</p></article>
-          <article class="design-card"><h3>DM Sans · UI</h3><p class="design-sans">Table 5 · RM85.00</p><p>400–800 weight · Body text, amounts, labels and buttons</p></article>
+      <section id="typography" class="guide-section guide-tint" aria-labelledby="type-title">
+        <div class="wrap">
+          <header class="design-section-head">
+            <span aria-hidden="true">02</span>
+            <div><h2 id="type-title">Typography.</h2>
+              <p>Fraunces introduces the story. DM Sans keeps names, quantities and amounts easy to scan at the counter.</p>
+            </div>
+            <small>Display · Heading · Body · Controls · Amounts</small>
+          </header>
+          <div class="guide-fonts">
+            <div><strong>Fraunces</strong><code>575 · Display and headings</code></div>
+            <div><strong>DM Sans</strong><code>400–800 · Text and interface</code></div>
+          </div>
+          <dl class="guide-type">
+            <div><dt>Display <code>575 · 1.04 · −0.031em</code></dt><dd>Table for five.</dd></div>
+            <div><dt>Heading <code>575 · 1.04 · −0.025em</code></dt><dd>Three rounds, one bill.</dd></div>
+            <div><dt>Body <code>450 · 17–21px · 1.55</code></dt><dd>Check all three orders with the guest before settling the bill.</dd></div>
+            <div><dt>Control <code>700 · 16px · 1.35</code></dt><dd>View ticket</dd></div>
+            <div><dt>Label <code>700 · 14px · 1.4</code></dt><dd>Order #104 · 12:08 pm</dd></div>
+            <div><dt>Amount <code>700 · 24px · Tabular</code></dt><dd class="pos-amount">{{ticket-total}}</dd></div>
+          </dl>
         </div>
       </section>
 
-      <section id="components" class="design-tint" aria-labelledby="components-title"><div class="wrap design-section">
-        <header class="design-section-head"><h2 id="components-title">Pieces you can reuse</h2><p>Reuse the site’s real buttons, status labels and disclosure. These samples are functional and use the same shared styles.</p></header>
-        <div class="design-grid design-two">
-          <article class="design-card"><h3>Actions</h3><div class="design-actions"><a class="action primary" href="/#how">See Tauke in action</a><a class="action secondary" href="/setup/">Explore setup</a></div><p><a class="text-link" href="/direct-ordering/">Learn about direct ordering</a></p></article>
-          <article class="design-card"><h3>Status and disclosure</h3><div class="design-actions"><span class="delivery-status" data-status="supported">Supported now</span><span class="delivery-status" data-status="courier">Direct delivery</span><span class="delivery-status" data-status="planned">Planned</span></div><details><summary>What does planned mean?</summary><p>It’s on the roadmap and isn’t available for setup today.</p></details></article>
-        </div>
-      </div></section>
-
-      <section id="motion" class="wrap design-section" aria-labelledby="motion-title">
-        <header class="design-section-head"><h2 id="motion-title">Follow the scroll</h2><p>Move the story forward as the visitor scrolls down. Hold the frame at rest and rewind on the way back up.</p></header>
-        <div class="design-grid design-two">
-          <article class="design-card"><h3>Make the handoff visible</h3><p>Show the order moving from the guest to the kitchen. Headings settle into place, and cards draw their top rules in sequence as you scroll. Keep the real POS capture legible; move its frame, not its pixels.</p><p><a class="text-link" href="/#how">Watch the Table 5 story</a></p></article>
-          <article class="design-card"><h3>Keep the controls native</h3><p>Touch and keyboard scrolling stay native. The wordmark lifts on mouse hover or keyboard focus, then returns to rest. Reduced motion keeps it still. With JavaScript off, the full story remains readable.</p></article>
+      <section id="color" class="guide-section" aria-labelledby="color-title">
+        <div class="wrap">
+          <header class="design-section-head">
+            <span aria-hidden="true">03</span>
+            <div><h2 id="color-title">Color.</h2>
+              <p>Pandan marks the main action. Mint draws the eye to a selection. Always spell out the order status.</p>
+            </div>
+            <small>Palette · States · Contrast</small>
+          </header>
+          <ul class="guide-swatches" role="list">
+            <li><div class="design-swatch" style="background:var(--color-cream)" aria-hidden="true"></div><h3>Cream</h3><code>#FAF7ED</code><p>Canvas</p><code>--color-cream</code></li>
+            <li><div class="design-swatch" style="background:var(--color-paper)" aria-hidden="true"></div><h3>Paper</h3><code>#FFFEFA</code><p>Tickets</p><code>--color-paper</code></li>
+            <li><div class="design-swatch" style="background:var(--color-sage)" aria-hidden="true"></div><h3>Sage</h3><code>#E6EFE5</code><p>Panels</p><code>--color-sage</code></li>
+            <li><div class="design-swatch" style="background:var(--color-ink)" aria-hidden="true"></div><h3>Ink</h3><code>#092718</code><p>Headings</p><code>--color-ink</code></li>
+            <li><div class="design-swatch" style="background:var(--color-pandan)" aria-hidden="true"></div><h3>Pandan</h3><code>#005A35</code><p>Primary actions</p><code>--color-pandan</code></li>
+            <li><div class="design-swatch" style="background:var(--color-mint)" aria-hidden="true"></div><h3>Mint</h3><code>#72F3AE</code><p>Highlight</p><code>--color-mint</code></li>
+          </ul>
+          <p role="status" id="token-status"></p>
+          <div class="guide-contrast">
+            <div>
+              <h3>Contrast by role</h3>
+              <p>Use a ratio of at least 4.5 to 1 for ordinary text and 3 to 1 for control boundaries and focus rings. Mint on paper reaches only 1.4 to 1.</p>
+              <div class="guide-inline">
+                <span class="pos-badge" data-tone="pending">Unpaid</span>
+                <span class="pos-badge" data-tone="ready">Ready</span>
+                <span class="pos-badge" data-tone="error">Print failed</span>
+              </div>
+            </div>
+            <table>
+              <caption class="sr-only">Contrast between text and background</caption>
+              <thead><tr><th>Pair</th><th>Ratio</th><th>Use</th></tr></thead>
+              <tbody>
+                <tr><td>Ink on cream</td><td>14.9:1</td><td>Headings</td></tr>
+                <tr><td>Muted ink on paper</td><td>6.5:1</td><td>Metadata</td></tr>
+                <tr><td>White on pandan</td><td>8.4:1</td><td>Actions</td></tr>
+                <tr><td>Ink on mint</td><td>11.5:1</td><td>Selections</td></tr>
+                <tr><td>Pending pair</td><td>7.7:1</td><td>Unpaid</td></tr>
+                <tr><td>Error pair</td><td>6.7:1</td><td>Print failed</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
-      <section id="content" class="design-tint" aria-labelledby="content-title"><div class="wrap design-section">
-        <header class="design-section-head"><h2 id="content-title">Keep the proof honest</h2><p>Use plain labels and show what the product does without implying an integration, payment or customer rollout that hasn’t happened.</p></header>
-        <div class="design-grid design-two">
-          <article class="design-card"><h3>Label the evidence</h3><p>Use genuine screen captures with fictional data. Mark restaurant scenes as illustrative, and don’t use live orders or guest records.</p></article>
-          <article class="design-card"><h3>Separate current from planned</h3><p>GrabFood is supported with approval and setup. Lalamove is a direct-order courier. foodpanda and ShopeeFood are planned.</p><p><a class="text-link" href="/direct-ordering/#delivery-platforms">See the delivery status examples</a></p></article>
+      <section id="components" class="guide-section guide-tint" aria-labelledby="components-title">
+        <div class="wrap">
+          <header class="design-section-head">
+            <span aria-hidden="true">04</span>
+            <div><h2 id="components-title">Components.</h2>
+              <p>Follow Table 5 through a shift. Try each control with a finger, a mouse or a keyboard. All orders and payments here are fictional.</p>
+            </div>
+            <small>Tickets · Actions · Inputs · Status · CSS</small>
+          </header>
+
+          <div class="guide-examples">
+            <article>
+              <header><h3>Order views</h3><code>C.01</code></header>
+              <p>Each view is a separate example. The sample receipt stays the same when you try the payment controls.</p>
+              <div class="guide-stage">
+                <div class="guide-tabs" role="tablist" aria-label="Table 5 views" hidden>
+                  <button type="button" role="tab" id="tab-bill" aria-controls="view-bill">Open bill</button>
+                  <button type="button" role="tab" id="tab-kitchen" aria-controls="view-kitchen">Kitchen</button>
+                  <button type="button" role="tab" id="tab-receipt" aria-controls="view-receipt">Receipt</button>
+                </div>
+                <div id="view-bill" class="pos-ticket">
+                  <div class="pos-row"><strong>Table 5</strong><span class="pos-badge" data-tone="pending">3 unpaid orders</span></div>
+                  {{ticket-lines}}
+                  <div class="pos-row pos-total"><span>Total due</span><span class="pos-amount">{{ticket-total}}</span></div>
+                </div>
+                <div id="view-kitchen" class="pos-ticket">
+                  <div class="pos-row"><strong>Table 5 · Kitchen</strong><small>3 tickets</small></div>
+                  {{kitchen-lines}}
+                </div>
+                <div id="view-receipt" class="pos-ticket">
+                  <div class="pos-row"><strong>Table 5</strong><span class="pos-badge" data-tone="ready">Sample receipt</span></div>
+                  {{ticket-lines}}
+                  <div class="pos-row pos-total"><span>Cash paid</span><span class="pos-amount">{{ticket-total}}</span></div>
+                </div>
+              </div>
+            </article>
+            <article>
+              <header><h3>Settle a bill</h3><code>C.02</code></header>
+              <p>Show the amount before confirmation. For a transfer, check the merchant account first.</p>
+              <div class="guide-stage">
+                <div class="pos-ticket" id="settlement">
+                  <div class="pos-row"><strong>Table 5</strong><span class="pos-badge" data-tone="pending">Unpaid</span></div>
+                  <div class="pos-row pos-total"><span>Total</span><span class="pos-amount">{{ticket-total}}</span></div>
+                  <fieldset disabled>
+                    <legend>Payment method</legend>
+                    <div class="guide-inline">
+                      <label class="pos-choice"><input type="radio" name="method" value="cash" checked>Cash</label>
+                      <label class="pos-choice"><input type="radio" name="method" value="qr">QR transfer</label>
+                    </div>
+                  </fieldset>
+                  <p role="status">Check the payment before recording it.</p>
+                  <label class="pos-choice" id="verification" hidden>
+                    <input type="checkbox" id="verified">I verified {{ticket-total}} in the merchant account
+                  </label>
+                  <div class="guide-inline" data-controls hidden>
+                    <button type="button" class="pos-button pos-primary" id="claim" hidden>Simulate guest claim</button>
+                    <button type="button" class="pos-button pos-primary" id="settle">Confirm cash</button>
+                    <button type="button" class="pos-button" id="reset" disabled>Reset</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article>
+              <header><h3>Order notes</h3><code>C.03</code></header>
+              <p>Keep the label visible and place feedback next to the field. Try saving a blank note.</p>
+              <div class="guide-stage">
+                <div class="pos-ticket">
+                  <label for="note">Teh ais · Kitchen note</label>
+                  <input type="text" class="pos-field" id="note" maxlength="60" placeholder="Less ice" aria-describedby="note-feedback" autocomplete="off" readonly>
+                  <p role="status" id="note-feedback">Up to 60 characters. Demo only.</p>
+                  <button type="button" class="pos-button pos-primary" id="save-note" hidden>Save note</button>
+                </div>
+              </div>
+            </article>
+            <article>
+              <header><h3>Availability</h3><code>C.04</code></header>
+              <p>Show a written status beside each service. Put conditions and setup details within reach.</p>
+              <div class="guide-stage">
+                <div class="pos-ticket">
+                  <div class="pos-row"><strong>GrabFood</strong><span class="pos-badge" data-tone="ready">Supported now</span></div>
+                  <div class="pos-row"><strong>Lalamove</strong><span class="pos-badge">Direct delivery</span></div>
+                  <div class="pos-row"><strong>foodpanda</strong><span class="pos-badge" data-tone="pending">Planned</span></div>
+                  <details><summary>What does planned mean?</summary><p>It’s on the roadmap and isn’t available for setup today. <a href="/direct-ordering/#delivery-platforms">Check availability and setup requirements</a>.</p></details>
+                </div>
+              </div>
+            </article>
+
+            <article>
+              <header><h3>Button states</h3><code>C.05</code></header>
+              <p>Preview the states of a register action, including keyboard focus and a disabled button.</p>
+              <div class="guide-stage">
+                <div class="pos-ticket">
+                  <div id="state-picker" hidden>
+                    <label for="button-state">Preview state</label>
+                    <select class="pos-field" id="button-state">
+                      <option value="default">Default</option>
+                      <option value="hover">Hover</option>
+                      <option value="focus">Focus</option>
+                      <option value="pressed">Pressed</option>
+                      <option value="disabled">Disabled</option>
+                    </select>
+                  </div>
+                  <p role="status" id="drink-count">Teh ais · 0 added to the sample</p>
+                  <div class="guide-inline">
+                    <button type="button" id="add-drink" class="pos-button pos-primary" disabled>Add teh ais</button>
+                    <button type="button" id="clear-drinks" class="pos-button" disabled>Clear</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article>
+              <header><h3>Kitchen progress</h3><code>C.06</code></header>
+              <p>Pair progress with a written status. Show the kitchen team the next step for each ticket.</p>
+              <div class="guide-stage">
+                <div class="pos-ticket" id="progress-demo">
+                  <div class="pos-row"><strong>Table 5 · #104</strong><span class="pos-badge" data-tone="pending" role="status">Received</span></div>
+                  <label for="kitchen-progress">4 × Nasi lemak ayam</label>
+                  <progress class="pos-progress" id="kitchen-progress" value="1" max="4">1 of 4</progress>
+                  <div class="guide-inline" hidden>
+                    <button type="button" class="pos-button pos-primary" id="advance">Start cooking</button>
+                    <button type="button" class="pos-button" id="restart" disabled>Restart</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+          <article class="guide-code">
+            <div>
+              <p class="guide-label">C.07 · For developers</p>
+              <h3>Use it in the POS.</h3>
+              <p>Load the shared stylesheet and the Tauke fonts. Start with this bill total, then bind the amount to the current order.</p>
+              <a class="text-link" href="/tauke-pos.css" download>Download POS CSS</a>
+            </div>
+            <div class="guide-snippet">
+              <div><span>Ticket · HTML</span><button type="button" class="pos-button" id="copy" hidden>Copy HTML</button></div>
+              <pre tabindex="0" data-native-scroll><code id="ticket-code">&lt;div class="pos-ticket"&gt;
+  &lt;div class="pos-row"&gt;
+    &lt;strong&gt;Table 5&lt;/strong&gt;
+    &lt;span class="pos-badge" data-tone="pending"&gt;Unpaid&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="pos-row pos-total"&gt;
+    &lt;span&gt;Total due&lt;/span&gt;
+    &lt;span class="pos-amount"&gt;{{ticket-total}}&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+              <span role="status" id="copy-status"></span>
+            </div>
+          </article>
         </div>
-      </div></section>
+      </section>
+
+      <section id="motion" class="guide-section guide-dark" aria-labelledby="motion-title">
+        <div class="wrap">
+          <header class="design-section-head">
+            <span aria-hidden="true">05</span>
+            <div><h2 id="motion-title">Motion.</h2>
+              <p>Give feedback as soon as the cashier taps. A short movement can draw attention to a new ticket while the next action stays available.</p>
+            </div>
+            <small>Timing · Easing · Reduced motion</small>
+          </header>
+          <div class="guide-pair">
+            <div>
+              <dl class="guide-bars guide-timings">
+                <div><dt>Press</dt><dd style="--size:28.57%">120ms</dd></div>
+                <div><dt>Button colour</dt><dd style="--size:40.48%">170ms</dd></div>
+                <div><dt>Menu snap</dt><dd style="--size:54.76%">230ms</dd></div>
+                <div><dt>Logo lift</dt><dd style="--size:66.67%">280ms</dd></div>
+                <div><dt>Navigation</dt><dd style="--size:85.71%">360ms</dd></div>
+                <div><dt>Ticket arrival</dt><dd style="--size:100%">420ms</dd></div>
+              </dl>
+              <code>cubic-bezier(.22, .78, .18, 1)</code>
+              <p>With reduced motion on, the ticket appears in its final position. Keep the <a href="/#how">scroll-driven story</a> on the website.</p>
+            </div>
+            <div class="guide-plate guide-printer">
+              <div class="guide-feed">
+                <div class="pos-ticket">
+                  <div class="pos-row"><strong>Table 5</strong><span class="pos-badge" data-tone="ready">Cash paid</span></div>
+                  {{ticket-lines}}
+                  <div class="pos-row pos-total"><span>Total</span><span class="pos-amount">{{ticket-total}}</span></div>
+                </div>
+              </div>
+              <button type="button" class="pos-button" id="replay" hidden>Replay receipt</button>
+              <span class="guide-static">Static receipt</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="content" class="guide-section" aria-labelledby="content-title">
+        <div class="wrap">
+          <header class="design-section-head">
+            <span aria-hidden="true">06</span>
+            <div><h2 id="content-title">Rules.</h2>
+              <p>Write for the person taking the next action. Tell them what happened, what to check and what they can do now.</p>
+            </div>
+            <small>Content · Interaction · Evidence</small>
+          </header>
+          <div class="guide-rules">
+            <article>
+              <h3>Do</h3>
+              <ul>
+                <li>Keep order totals aligned. Use two decimal places, as in <strong>{{ticket-total}}</strong>.</li>
+                <li>Give register controls at least 48px of height and 8px of space between actions.</li>
+                <li>Say “Payment claimed” until staff verify the transfer in the merchant account.</li>
+                <li>Use fictional orders and label product captures as demo data. Label restaurant scenes as illustrative.</li>
+              </ul>
+            </article>
+            <article>
+              <h3>Avoid</h3>
+              <ul>
+                <li>Letting a discount, currency or amount wrap away from its label without a clear row boundary.</li>
+                <li>Relying on colour, hover, animation or a small icon to explain an action.</li>
+                <li>Marking a transfer as verified because a guest shows a screenshot.</li>
+                <li>Promising future connections. GrabFood needs approval and setup. Lalamove handles direct delivery. foodpanda and ShopeeFood are planned.</li>
+              </ul>
+            </article>
+          </div>
+          <a class="text-link" href="#top">Back to top ↑</a>
+        </div>
+      </section>
       {{closing}}
     </main>
     {{footer}}

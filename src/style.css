@@ -6,6 +6,7 @@
 @source "../direct-ordering/index.html";
 @source "../kitchen-reports/index.html";
 @source "../setup/index.html";
+@import "../public/tauke-pos.css";
 @import "./story.css";
 @import "./offers.css";
 @import "./masthead.css";
@@ -27,14 +28,6 @@
   font-display: swap;
 }
 @theme {
-  --font-serif: Fraunces, Georgia, serif;
-  --font-sans: "DM Sans", Arial, sans-serif;
-  --color-cream: #faf7ed;
-  --color-ink: #092718;
-  --color-pandan: #005a35;
-  --color-mint: #72f3ae;
-  --color-paper: #fffefa;
-  --color-sage: #e6efe5;
   --spacing-gutter: clamp(24px, 6vw, 96px);
   --spacing-section: clamp(68px, 7.5vw, 120px);
 }
@@ -42,14 +35,6 @@
 :root {
   color: var(--color-ink);
   background: var(--color-cream);
-  --line: #cedcd0;
-  --line-strong: #92a99a;
-  --body-ink: #384e42;
-  --muted-ink: #4d6256;
-  --forest-dark: #0a3525;
-  --forest-hover: #06472f;
-  --sage-light: #f0f5eb;
-  --mint-wash: #dcf3e3;
   --hero-mat: #e9efe3;
   --wash-warm: #f0eadc;
   --max: 1320px;
@@ -59,7 +44,7 @@
 body { font: 500 1rem/1.5 var(--font-sans); }
 .wrap { width: min(var(--max), 100% - 2 * var(--spacing-gutter)); margin-inline: auto; }
 .icon { width: 1.25em; height: 1.25em; flex: none; }
-:focus-visible { outline: 3px solid var(--color-pandan); outline-offset: 5px; }
+:focus-visible { outline: var(--pos-focus); outline-offset: 5px; }
 .skip { position: fixed; top: -100px; left: 12px; background: white; padding: 12px; z-index: 50; }
 .skip:focus { top: 10px; }
 h1,h2,h3 { font: 575 clamp(40px, 4.6vw, 70px)/1.04 var(--font-serif); letter-spacing: -.025em; word-spacing: .02em; }
@@ -77,11 +62,11 @@ p { font-size: clamp(17px, 1.36vw, 21px); line-height: 1.55; color: var(--body-i
   padding-inline: 1.48em;
   height: 3.4em;
   border: 1.5px solid transparent;
-  border-radius: 100px;
+  border-radius: var(--pos-pill);
   font-size: clamp(16px, 1.2vw, 18px);
   font-weight: 700;
   white-space: nowrap;
-  transition: background-color .17s, transform .17s;
+  transition: background-color var(--pos-action), transform var(--pos-action);
 }
 .primary { background: var(--color-pandan); color: white; }
 .primary:hover { background: var(--forest-hover); }
@@ -134,7 +119,7 @@ h1 { font-size: min(6.05vw, 91px); line-height: 1.018; letter-spacing: -.031em; 
 .bill { flex: 1; display: grid; grid-template-rows: 1.08fr repeat(3, 1fr) 1.24fr; padding-inline: 1.45em; }
 .bill-head,.order-row,.due { display: flex; align-items: center; justify-content: space-between; }
 .bill-head strong,.due strong { font-size: 1.68em; font-weight: 800; letter-spacing: -.045em; }
-.bill-head span,.unpaid,.paid { background: #fff0da; color: #773c12; padding: .4em .8em; border-radius: 2em; font-size: .82em; font-weight: 700; }
+.bill-head span,.unpaid,.paid { background: var(--pos-pending-bg); color: var(--pos-pending); padding: .4em .8em; border-radius: 2em; font-size: .82em; font-weight: 700; }
 .bill-head span::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .48em; vertical-align: .1em; border-radius: 50%; background: #a25b1e; }
 .order-row { border-top: 1px solid var(--line); gap: .84em; }
 .order-row div { flex: 1; }

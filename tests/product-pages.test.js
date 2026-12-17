@@ -32,6 +32,13 @@ test('every internal link, including nested and cross-page fragments, resolves b
     for (const m of html.matchAll(/<a [^>]*href="([^"]+)"/g)) {
       const url = new URL(m[1], new URL(route, config.canonical))
       if (url.origin !== new URL(config.canonical).origin) continue
+      if (url.pathname === '/tauke-pos.css') {
+        assert.equal(route, '/design-language/')
+        assert.equal(url.hash, '')
+        const css = readFileSync(new URL('../public' + url.pathname, import.meta.url), 'utf8')
+        assert.match(css, /\.pos-ticket \{/)
+        continue
+      }
       if (url.pathname === '/mad-krapow-pos-table-board.webp') {
         assert.equal(route, '/counter-table/')
         assert.equal(url.hash, '')

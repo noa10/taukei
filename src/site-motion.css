@@ -21,7 +21,7 @@
   .brand-motion { display: inline-flex; width: fit-content; }
   :is(.logo,.brand-motion) img {
     transform-origin: 12% 60%;
-    transition: transform 280ms var(--nav-ease);
+    transition: transform var(--pos-logo) var(--nav-ease);
   }
   :is(.logo,.brand-motion):focus-visible img {
     transform: translateY(-3px) rotate(-2deg) scale(1.035);

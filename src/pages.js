@@ -34,7 +34,7 @@ export const pages = {
     file: 'design-language/index.html',
     label: 'Design language',
     title: 'Tauke Design Language | Tauke',
-    description: 'Explore the Tauke brand, palette, typography, reusable components, motion and content guidelines.',
+    description: 'Explore Tauke’s design language for restaurant POS screens, from touch targets and order states to reusable CSS and a working receipt demo.',
   },
 }
 

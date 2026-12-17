@@ -1,9 +1,6 @@
 /* Tauke's paper and forest palette, with the Bakaris masthead geometry. */
 :root {
   --header: clamp(3.625rem, 5vw, 5.75rem);
-  --nav-settle: 360ms;
-  --nav-snap: 230ms;
-  --nav-ease: cubic-bezier(.22,.78,.18,1);
 }
 .masthead {
   position: sticky; z-index: 30; inset-block-start: 0;
