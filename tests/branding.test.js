@@ -30,7 +30,6 @@ test('every page shows both accessible home links, the selected favicon and the 
     assert.match(html, /rel="icon" href="\/tauke-receipt-icon\.svg" type="image\/svg\+xml"/)
     assert.ok(html.includes('property="og:image" content="' + new URL('tauke-forest-social.jpg', config.canonical).href + '"'))
     assert.doesNotMatch(html, /favicon\.svg|wordmark\.svg|tauke-counter\.jpg/)
-    if (route === '/') assert.match(html, /class="rail">\s*<img src="\/tauke-receipt-icon\.svg"/)
   }
   const photo = read('public/tauke-forest-social.jpg')
   assert.equal(photo.readUInt16BE(0), 0xffd8)

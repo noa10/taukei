@@ -28,11 +28,6 @@ const bill = `<div class="bill">
   ${orderRows()}
   <div class="due"><div>Total due<strong>RM${total}.00</strong></div><b>Settle bill ${icon('right')}</b></div>
 </div>`
-const rail = `<div class="rail">
-  <img src="/tauke-receipt-icon.svg" width="52" height="52" alt="">
-  <span>${icon('tables')}Tables</span><span>${icon('receipt')}Orders</span>
-  <span>${icon('kitchen')}Kitchen</span><span>${icon('reports')}Reports</span>
-</div>`
 
 function contacts(config) {
   const { whatsapp, message, email, subject } = config
@@ -57,7 +52,6 @@ export function render(html, config, route = '/') {
     ...contact,
     ...layout(config, route, contact, logo),
     logo,
-    screen: rail + bill,
     bill,
     receipts: orders.map(o => `<div class="slip"><b>Table 5</b><span>#${o.id}</span><strong>RM${o.amount}.00</strong>Paid</div>`).join(''),
   }

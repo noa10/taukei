@@ -32,6 +32,13 @@ test('every internal link, including nested and cross-page fragments, resolves b
     for (const m of html.matchAll(/<a [^>]*href="([^"]+)"/g)) {
       const url = new URL(m[1], new URL(route, config.canonical))
       if (url.origin !== new URL(config.canonical).origin) continue
+      if (url.pathname === '/mad-krapow-pos-table-board.webp') {
+        assert.equal(route, '/counter-table/')
+        assert.equal(url.hash, '')
+        const screenshot = readFileSync(new URL('../public' + url.pathname, import.meta.url))
+        assert.equal(screenshot.toString('ascii', 8, 16), 'WEBPVP8L')
+        continue
+      }
       const destination = site.get(url.pathname)
       assert.ok(destination, route + ' links to a missing route: ' + url.pathname)
       if (url.hash) assert.ok(destination.includes('id="' + url.hash.slice(1) + '"'), route + ' links to a missing fragment: ' + url.hash)
@@ -53,7 +60,8 @@ test('all pages retain a usable native product disclosure and current-place indi
     }
     for (const product of productRoutes) assert.ok(html.includes('href="' + product + '"'))
     assert.ok(html.includes('href="' + route + '"') && html.includes('aria-current="page"'))
-    assert.doesNotMatch(html, /\bMad Krapow\b|\.env\b|worktree|<form\b/i)
+    assert.doesNotMatch(html, /\.env\b|worktree|<form\b/i)
+    if (!['/','/counter-table/'].includes(route)) assert.doesNotMatch(html, /\bMad Krapow\b/i)
     assert.ok(html.includes(config.email))
   }
 })

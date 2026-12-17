@@ -39,7 +39,8 @@ test('five static scenes, three receipts and matching totals are present before 
   const amounts = [...page.matchAll(/class="slip".*?<strong>RM([\d.]+)<\/strong>/g)].map(m => Number(m[1]))
   assert.deepEqual(amounts, [60, 15, 10])
   const total = amounts.reduce((a, b) => a + b)
-  assert.equal(page.split('Total due<strong>RM' + total + '.00').length - 1, 2)
+  assert.equal(page.split('Total due<strong>RM' + total + '.00').length - 1, 1)
+  assert.match(page, /alt="Mad Krapow POS table board\. Demo Table 5 has three unpaid orders totalling RM85\."/)
   for (const link of links(page).filter(link => link.startsWith('#'))) {
     assert.ok(page.includes('id="' + link.slice(1) + '"'))
   }

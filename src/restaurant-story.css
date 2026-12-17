@@ -1,4 +1,4 @@
-/* The restaurant image sets the scene; the register remains readable HTML. */
+/* Restaurant photography establishes a setting; actual software is shown separately. */
 .hero.photo-hero {
   position: relative; isolation: isolate; overflow: clip;
   width: min(1488px,calc(100% - 2 * clamp(22px,2.8vw,54px))); margin: 0 auto clamp(1rem,2vw,1.65rem);
@@ -35,32 +35,21 @@
 .photo-hero .follow:hover { color: #bff7d5; }
 .photo-hero .follow span { color: #e5ffee; border-color: #d9f2df72; background: #0d3326cc; }
 
-/* The sample is an overlay, not a claim that the depicted venue uses Tauke. */
+/* The authentic UI and fictional orders are separate from the illustrative venue. */
 .photo-hero .restaurant-console {
-  width: min(100%,29rem); margin: 0; padding: .46rem .57rem .57rem;
-  justify-self: end; align-self: end; position: relative;
-  border: 1px solid #9ad4b089; background: #092b1f; border-radius: 19px;
+  width: min(100%,24rem); margin: 0; padding: .42rem .49rem;
+  justify-self: end; align-self: end; position: relative; min-width: 0;
+  border: 1px solid #9ad4b089; background: #092b1f; border-radius: 16px;
   box-shadow: 0 16px 37px #071a10a3; overflow: clip; text-align: left;
-  color: var(--color-ink);
 }
-.restaurant-console figcaption { color: #dbf3e5; margin: .07rem .36rem .42rem; font-size: .76rem; font-weight: 690; }
-.restaurant-console .register {
-  position: static; width: 100%; height: auto; min-height: 157px;
-  clip-path: none; border-radius: 11px; font-size: clamp(10px,2.62cqw,13px);
+.pos-frame { display: block; width: 100%; min-width: 0; border-radius: 10px; overflow: clip; background: #111118; }
+.pos-frame img { display: block; width: 100%; height: auto; }
+.restaurant-console figcaption {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: .1rem .65rem; color: #d4ebdb; margin: .46rem .19rem .07rem;
+  font-size: .75rem; line-height: 1.3;
 }
-.restaurant-console .rail { width: 16%; min-width: 37px; flex: none; font-size: .77em; }
-.restaurant-console .rail span { padding: .36em 0; }
-.restaurant-console .rail img { width: max(20px,2.48em); }
-.restaurant-console .bill { padding-inline: .8em; min-width: 0; grid-template-rows: auto repeat(3,auto) auto; }
-.restaurant-console .bill-head { padding-block: .66em .54em; gap: .4em; }
-.restaurant-console .bill-head strong { font-size: 1.6em; }
-.restaurant-console .order-row { gap: .43em; padding-block: .44em; min-width: 0; }
-.restaurant-console .order-row img { width: 2.42em; flex: none; }
-.restaurant-console .order-row div { min-width: 0; }
-.restaurant-console .order-row > b { white-space: nowrap; }
-.restaurant-console .order-row small { font-size: .87em; }
-.restaurant-console .due { padding-block: .66em; gap: .48em; }
-.restaurant-console .due b { padding: .58em .78em; white-space: nowrap; }
+.restaurant-console figcaption strong { color: var(--color-paper); font-weight: 760; }
 
 @media (max-width: 859px) {
   .hero.photo-hero {
@@ -81,13 +70,8 @@
   .restaurant-photo img { object-position: center 13%; }
   .photo-hero .restaurant-console {
     grid-area: sample; justify-self: center; z-index: 1;
-    width: min(calc(100% - 1.15rem),29rem); margin: clamp(-4.1rem,-10vw,-2.2rem) 0 .8rem;
+    width: min(calc(100% - 1.15rem),24rem); margin: clamp(-4.1rem,-10vw,-2.2rem) 0 .8rem;
   }
-}
-@media (max-width: 460px) {
-  .restaurant-console .order-row small { display: none; }
-  .restaurant-console .bill-head span { font-size: .75em; }
-  .restaurant-console .due b .icon { display: none; }
 }
 
 /* The shared order reference connects the browser confirmation to the queue. */
@@ -153,37 +137,48 @@
   .home-practical > :last-child { border-top: 1px dashed var(--line); padding-top: .75rem; }
 }
 
-/* Source-matched Table 5 board; this composition is illustrative, not live. */
-.product-art.table-workspace { gap: .7rem; padding: clamp(.8rem,2vw,1.8rem); min-height: auto; }
-.table-workspace figcaption { justify-self: start; font-size: .85rem; }
-.pos-board {
-  width: 100%; min-width: 0; overflow: clip; border-radius: 13px;
-  background: var(--sage-light); color: var(--color-ink);
-  border: 1px solid #d6ead4; box-shadow: 0 7px 0 #071f1470;
+/* Let an owner read the exact capture without relying on tiny raster text. */
+.product-art.table-workspace {
+  min-height: auto; padding: clamp(.65rem,1.45vw,1.2rem);
+  gap: .75rem; align-content: start; justify-items: stretch;
 }
-.pos-board-title { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .75rem clamp(.64rem,2.1vw,1.15rem); border-bottom: 1px solid var(--line); }
-.pos-board-title > div { display: grid; gap: .12em; }
-.pos-board-title > div > span { display: flex; align-items: center; gap: .39em; font-size: .82rem; color: var(--color-pandan); font-weight: 730; }
-.pos-board-title strong { font-size: clamp(1.15rem,2.4vw,1.6rem); }
-.pos-board-tag { background: var(--mint-wash); color: var(--color-pandan); border-radius: 7px; padding: .26em .67em; font-size: .84rem; font-weight: 730; }
-.pos-body { display: grid; grid-template-columns:minmax(0,.67fr) minmax(0,1.33fr); gap: .7rem; padding: clamp(.55rem,1.6vw,1.15rem); }
-.pos-current {
-  align-self: start; display: grid; gap: .14rem; background: var(--mint-wash); color: var(--color-pandan);
-  border: 1px solid var(--line-strong); border-radius: 9px; padding: .58rem .64rem; line-height: 1.2;
+.table-workspace .pos-frame { border: 1px solid #d5e9dc4a; border-radius: 14px; }
+.table-workspace figcaption {
+  display: grid; justify-items: start; gap: .33rem;
+  margin: 0 .3rem .22rem; font-size: .89rem; font-weight: 590;
 }
-.pos-current strong { color: var(--color-ink); font-size: clamp(1rem,2.05vw,1.36rem); }
-.pos-current > span,.pos-current small { font-size: .76rem; font-weight: 720; }
-.pos-order-list.demo-paper { width: 100%; min-width: 0; padding: clamp(.5rem,1.15vw,.85rem); border: 1px solid var(--line); border-radius: 9px; box-shadow: none; }
-.pos-order-list .demo-top { gap: .28rem; flex-wrap: wrap; }
-.pos-order-list .demo-top > span:not(.demo-tag) { font-size: .75rem; }
-.pos-order-list .demo-orders { margin-top: .47rem; font-size: clamp(.79rem,1.25vw,.94rem); }
-.pos-order-list .demo-orders li { padding-block: .54rem; gap: .4rem; }
-.pos-order-list .demo-orders li small { font-size: .76rem; }
-.pos-order-list .demo-total { gap: .37rem; }
-.pos-order-list .demo-total span { font-size: .76rem; }
-.pos-order-list .demo-total strong { font-size: clamp(1.2rem,2.2vw,1.65rem); }
-@media (max-width: 520px) {
-  .pos-body { grid-template-columns: minmax(0,1fr); }
-  .pos-current { grid-template-columns: minmax(0,1fr) auto; align-items: start; }
-  .pos-current > span { grid-column: 1 / -1; }
+.table-workspace figcaption strong { color: #b8f4ce; font-weight: 760; }
+.table-workspace figcaption a {
+  padding: .42rem 0; color: var(--color-paper); font-weight: 720;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em;
+}
+.table-workspace figcaption a:hover { color: var(--color-mint); }
+.table-workspace figcaption a:focus-visible { outline-color: var(--color-mint); }
+
+/* Give photography room, then inset a distinct example of each workflow. */
+.product-art.photo-product-art { padding: 0; gap: 0; min-height: 0; display: block; justify-items: normal; overflow: clip; }
+.product-scene-media { display: block; width: 100%; overflow: clip; isolation: isolate; aspect-ratio: 1.78; }
+.product-scene-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 57% center; }
+.kitchen-art .product-scene-media img { object-position: 61% 54%; }
+.product-scene-example {
+  --menu-drift: -5px; --slip-drift: 7px; --slip-lean: 2.6deg;
+  --dock-distance: 7px; --dock-angle: 1deg;
+  position: relative; z-index: 1; display: grid; align-content: start; justify-items: center;
+  gap: .65rem; margin: clamp(-1.65rem,-2vw,-.7rem) clamp(.65rem,1.5vw,1.25rem) 0;
+  padding: clamp(.9rem,1.75vw,1.35rem); border: 1px solid var(--line);
+  border-radius: 15px; background: var(--sage-light);
+}
+.product-scene-label { justify-self: start; font-size: .77rem; font-weight: 790; color: var(--color-pandan); letter-spacing: .035em; }
+.product-scene-example .kitchen-examples { width: min(100%,26.5rem); grid-template-columns: repeat(auto-fit,minmax(min(100%,10.8rem),1fr)); }
+.product-scene-example .kitchen-ticket { width: 100%; padding: .85rem; }
+.product-scene-example .kitchen-ticket .demo-top { flex-wrap: wrap; gap: .32rem; }
+.product-scene-example .pickup-composition { width: min(100%,25rem); }
+.product-scene-example .menu-sample .dish { width: min(70%,5.9rem); }
+.photo-product-art figcaption { margin: .64rem clamp(.9rem,1.75vw,1.35rem) .85rem; font-size: .78rem; font-weight: 630; }
+@media (min-width: 1160px) {
+  .product-scene-example { --menu-drift: -10px; --slip-drift: 15px; --slip-lean: 4deg; --dock-distance: 15px; --dock-angle: 1.4deg; }
+}
+@media (max-width: 540px) {
+  .product-scene-media { aspect-ratio: 1.55; }
+  .table-workspace figcaption a { display: inline-flex; min-height: 44px; align-items: center; }
 }

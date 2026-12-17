@@ -1,43 +1,19 @@
 /* The page content stays put. Marks travel across the paper or screen. */
 @media (prefers-reduced-motion: no-preference) {
-  /* Home: a highlight reads the existing rounds and finishes at the bill. */
-  [data-chapter="register"] .register :is(.order-row,.due) { position: relative; isolation: isolate; }
-  [data-chapter="register"] .order-row { --read: clamp(0,(var(--chapter) - var(--at,.02)) * 4.5,1); }
-  [data-chapter="register"] .order-row:nth-child(3) { --at: .21; }
-  [data-chapter="register"] .order-row:nth-child(4) { --at: .40; }
-  [data-chapter="register"] .due { --read: clamp(0,(var(--chapter) - .63) * 3.4,1); }
-  [data-chapter="register"] .register :is(.order-row,.due)::before {
-    content: ""; position: absolute; z-index: -1; inset: 9% -.20em;
-    background: linear-gradient(90deg,#72f3ae42,#72f3ae16 78%,transparent);
-    border-radius: .3em; pointer-events: none;
-    transform: scaleX(var(--read)); transform-origin: left center;
+  /* Move the frame, not the pixels inside the actual register screenshot. */
+  [data-chapter="register"] .pos-frame {
+    translate: 0 calc((1 - var(--chapter,0)) * 5px);
+    scale: calc(.972 + var(--chapter,0) * .028);
+    transform-origin: bottom right;
   }
-  [data-chapter="register"] .register .due::before { background: #72f3ae44; inset-block: 6%; }
-  [data-chapter="register"] .order-row img {
-    scale: calc(1 + sin(var(--read) * 180deg) * .12);
+  [data-chapter="rounds"] .pos-frame {
+    translate: 0 calc((1 - var(--chapter,0)) * 7px);
+    scale: calc(.975 + var(--chapter,0) * .025);
   }
-
-  /* Counter: each separate round lines up before the running total is marked. */
   .product-art[data-chapter] { overflow: clip; }
-  [data-chapter="rounds"] .demo-orders li {
-    --read: clamp(0,(var(--chapter) - var(--at,0)) * 3.5,1);
-    position: relative; translate: calc((1 - var(--read)) * 17px) 0;
-  }
-  [data-chapter="rounds"] .demo-orders li:nth-child(2) { --at: .21; }
-  [data-chapter="rounds"] .demo-orders li:nth-child(3) { --at: .41; }
-  [data-chapter="rounds"] .demo-orders li::after {
-    content: ""; position: absolute; inset: -1px 0 auto; height: 1px;
-    background: #006b4170; transform-origin: left;
-    transform: scaleX(var(--read));
-  }
-  [data-chapter="rounds"] .demo-total {
-    --set: clamp(0,(var(--chapter) - .63) * 3,1);
-    position: relative; isolation: isolate;
-  }
-  [data-chapter="rounds"] .demo-total::after {
-    content: ""; position: absolute; z-index: -1; inset: .22rem -.50rem -.27rem;
-    border-radius: .45rem; background: var(--mint-wash);
-    transform-origin: left; transform: scaleX(var(--set));
+  :is([data-chapter="pickup"],[data-chapter="dockets"]) .product-scene-media img {
+    scale: calc(1.06 - var(--chapter,0) * .06);
+    transform-origin: 61% 58%;
   }
 
   /* Direct pickup: the menu shifts toward the handoff as the pickup slip
@@ -47,7 +23,7 @@
     --ready: clamp(0,(var(--chapter) - .35) * 1.8,1);
   }
   [data-chapter="pickup"] .menu-sample {
-    translate: calc((var(--choice) - 1) * 11px) 0;
+    translate: calc((1 - var(--choice)) * var(--menu-drift,-11px)) 0;
   }
   [data-chapter="pickup"] .menu-sample .dish {
     transform-origin: 50% 65%;
@@ -55,8 +31,8 @@
   }
   [data-chapter="pickup"] .collect-slip {
     position: relative; isolation: isolate;
-    translate: calc((1 - var(--ready)) * 20px) calc((1 - var(--ready)) * 22px);
-    rotate: calc((1 - var(--ready)) * 6deg);
+    translate: calc((1 - var(--ready)) * var(--slip-drift,20px)) calc((1 - var(--ready)) * 17px);
+    rotate: calc((1 - var(--ready)) * var(--slip-lean,6deg));
   }
   [data-chapter="pickup"] .collect-slip::before {
     content: ""; position: absolute; inset: 1.45rem auto auto -.85rem; width: .85rem;
@@ -77,10 +53,10 @@
   [data-chapter="dockets"] .kitchen-ticket {
     --dock: clamp(0,(var(--chapter) - var(--at,0)) * 1.55,1);
     position: relative;
-    translate: calc((1 - var(--dock)) * var(--dock-x,-30px)) calc((1 - var(--dock)) * 7px);
-    rotate: calc((1 - var(--dock)) * var(--pitch,-2.2deg));
+    translate: calc((1 - var(--dock)) * var(--dock-side,-1) * var(--dock-distance,30px)) calc((1 - var(--dock)) * 7px);
+    rotate: calc((1 - var(--dock)) * var(--dock-side,-1) * var(--dock-angle,2.2deg));
   }
-  [data-chapter="dockets"] .kitchen-ticket:nth-child(2) { --at: .22; --dock-x: 30px; --pitch: 2.2deg; }
+  [data-chapter="dockets"] .kitchen-ticket:nth-child(2) { --at: .22; --dock-side: 1; }
   [data-chapter="dockets"] .kitchen-ticket::after {
     content: ""; position: absolute; inset: .65rem auto .65rem 0; width: 3px;
     background: var(--color-pandan); opacity: .76; border-radius: 2px;
