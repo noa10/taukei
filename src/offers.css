@@ -229,3 +229,18 @@
     @keyframes offer-settle { from { transform: translateY(.8rem); } to { transform: none; } }
   }
 }
+
+/* Keep provider marks separate from Tauke's own brand and status indicators. */
+.delivery-platforms { scroll-margin-block-start: 5.5rem; }
+.delivery-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+.delivery-card { min-width: 0; padding: clamp(1rem, 2vw, 1.45rem); border: 1px solid var(--line); border-radius: 16px; background: var(--color-paper); }
+.delivery-brand { display: flex; align-items: center; justify-content: center; min-height: 5rem; padding: .6rem; margin: 0 0 1rem; border: 1px solid var(--line); border-radius: 10px; background: white; }
+.delivery-brand img { display: block; width: 100%; max-width: 150px; height: 3.25rem; object-fit: contain; }
+.delivery-card h3 { font-size: clamp(1.22rem, 2vw, 1.62rem); overflow-wrap: anywhere; }
+.delivery-status { display: inline-block; margin-top: .55rem; padding: .24rem .55rem; border-radius: .375rem; color: #234e36; background: #e2f3e6; font-size: .8875rem; font-weight: 700; }
+.delivery-status[data-status="courier"] { color: #7a3511; background: #faecd9; }
+.delivery-status[data-status="planned"] { color: #534941; background: #f0ebe4; }
+.delivery-card-note { margin-top: .55rem; font-size: 1rem; }
+.delivery-roadmap-note { margin-top: 1.25rem; }
+@media (max-width: 930px) { .delivery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 460px) { .delivery-grid { grid-template-columns: minmax(0, 1fr); } }

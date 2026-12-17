@@ -67,3 +67,16 @@ test('direct ordering separates restaurant-owned checkout from courier delivery 
   assert.match(setup, /ordering website on your restaurant's own domain/)
   assert.match(setup, /Optional courier for orders placed on your website/)
 })
+test('delivery logos distinguish active marketplace, courier and roadmap', () => {
+  for (const route of ['/', '/direct-ordering/']) {
+    const page = body(read(route))
+    const section = page.slice(page.indexOf('id="delivery-platforms"'), page.indexOf('</section>', page.indexOf('id="delivery-platforms"')))
+    const cards = [...section.matchAll(/<h3>([^<]+)<\/h3>\s*<p class="delivery-status" data-status="([^"]+)">([^<]+)/g)]
+    assert.deepEqual(cards.map(([,name,state]) => [name,state]), [
+      ['GrabFood','supported'], ['Lalamove','courier'], ['foodpanda','planned'], ['ShopeeFood','planned'],
+    ])
+    assert.equal([...section.matchAll(/src="\/delivery-platforms\//g)].length, 4)
+    assert.equal([...section.matchAll(/Not available today/g)].length, 2)
+  }
+  assert.match(body(read('/setup/')), /foodpanda and ShopeeFood integrations are planned and not available today/)
+})
