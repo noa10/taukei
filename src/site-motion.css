@@ -1,0 +1,43 @@
+/* Layer new cues on the shared scroll frame. Section and card boxes never move. */
+@media (prefers-reduced-motion: no-preference) {
+  .site-beat { position: relative; }
+  .site-beat::after {
+    content: ""; position: absolute; inset: auto auto -.8rem 0;
+    width: min(4.5rem, 22%); height: 3px; border-radius: 3px;
+    background: var(--color-pandan); pointer-events: none;
+    transform: scaleX(var(--beat, 0)); transform-origin: left;
+  }
+  .site-beat :is(h2,h3) { translate: 0 calc((1 - var(--beat, 1)) * 8px); }
+  .site-beat-card { position: relative; isolation: isolate; }
+  .site-beat-card::after {
+    content: ""; position: absolute; inset: 0 14% auto; height: 3px;
+    border-radius: 0 0 4px 4px; background: var(--color-pandan);
+    opacity: .65; pointer-events: none;
+    transform: scaleX(var(--beat, 0)); transform-origin: left;
+  }
+  .site-beat-status .delivery-status {
+    translate: 0 calc((1 - var(--beat, 1)) * 7px);
+  }
+  .brand-motion { display: inline-flex; width: fit-content; }
+  :is(.logo,.brand-motion) img {
+    transform-origin: 12% 60%;
+    transition: transform 280ms var(--nav-ease);
+  }
+  :is(.logo,.brand-motion):focus-visible img {
+    transform: translateY(-3px) rotate(-2deg) scale(1.035);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :is(.logo,.brand-motion):hover img {
+      transform: translateY(-3px) rotate(-2deg) scale(1.035);
+    }
+    .feature-link,.related-strip a,.offer-note a {
+      transition: background-color 200ms var(--nav-ease), color 200ms var(--nav-ease);
+    }
+    .feature-link:hover,.related-strip a:hover { background-color: var(--mint-wash); }
+    .related-strip a > span { transition: translate 200ms var(--nav-ease); }
+    .related-strip a:hover > span { translate: 3px 0; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.logo,.brand-motion) img { transform: none; transition: none; }
+}

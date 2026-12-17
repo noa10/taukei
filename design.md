@@ -45,7 +45,8 @@ Use white on pandan, ink on cream or mint, and `--body-ink` on light surfaces. U
 ## Motion and input
 
 - Scroll-linked scenes advance as the visitor scrolls down, hold when scrolling stops, and rewind up. Don't require a click or autoplay the story.
-- Animate the change that matters: a ticket arrives, a pickup slip shifts into place, or a settlement total resolves. Don't distort authentic POS pixels or delay important information.
+- Animate the change that matters: a ticket arrives, a pickup slip shifts into place, or a settlement total resolves. Section headings settle by up to 8px; card rails and delivery badges follow scroll position, with a 22px stagger between cards (capped at three). Keep copy readable and card boxes in place. Don't distort authentic POS pixels or delay important information.
+- The navigation and footer wordmarks lift 3px, turn 2° and scale to 103.5% on fine-pointer hover or keyboard focus. The 280ms transition uses the shared navigation easing and reverses on exit; the SVG artwork and hit area stay unchanged. Touch does not trigger hover motion.
 - Desktop wheel glide eases the actual scroll position; touch and keyboard remain native. Shared navigation uses 230ms/360ms timing and `cubic-bezier(.22,.78,.18,1)` for snap and settle.
 - Honor reduced motion and retain meaningful HTML at rest and with JavaScript disabled. Check menu keyboard controls, Back/Forward, fragment links, narrow widths and readable zoom.
 
