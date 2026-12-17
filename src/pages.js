@@ -2,7 +2,7 @@ export const pages = {
   '/': {
     file: 'index.html',
     title: 'Tauke — Restaurant POS for Malaysian restaurants and cafés',
-    description: 'Run your counter, table QR orders, kitchen tickets and sales reports with Tauke. See how one lunch service works and ask for a restaurant POS quote.',
+    description: 'Run counter, table QR and kitchen orders with Tauke. Add online ordering on your restaurant\'s own domain with optional Lalamove delivery.',
     socialTitle: 'Tauke — Restaurant POS for Malaysia',
     socialDescription: 'Follow a lunch order from the first table scan to the last receipt.',
   },
@@ -16,7 +16,7 @@ export const pages = {
     file: 'direct-ordering/index.html',
     label: 'Direct ordering',
     title: 'Your Restaurant’s Own Ordering Website | Tauke',
-    description: 'Offer a branded online menu and direct pickup ordering. See how a Tauke order moves from menu choices and checkout to collection.',
+    description: 'Take orders on your restaurant\'s own domain for pickup or optional Lalamove delivery, without marketplace commissions on direct orders.',
   },
   '/kitchen-reports/': {
     file: 'kitchen-reports/index.html',

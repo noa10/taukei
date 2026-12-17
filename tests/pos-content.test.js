@@ -54,3 +54,16 @@ test('setup separates the core, optional work and gated providers', () => {
   assert.match(page, /sample orders on the tills and phones your team will use/)
   assert.deepEqual(Object.keys(pages).sort(), ['/','/counter-table/','/direct-ordering/','/kitchen-reports/','/setup/'])
 })
+
+test('direct ordering separates restaurant-owned checkout from courier delivery and fees', () => {
+  const home = body(read('/'))
+  const direct = body(read('/direct-ordering/'))
+  const setup = body(read('/setup/'))
+  assert.match(home, /Your restaurant\. Your domain\. Your orders\./)
+  assert.match(home, /href="\/direct-ordering\/#own-delivery"/)
+  assert.match(direct, /id="own-delivery"/)
+  assert.match(direct, /GrabFood, foodpanda or ShopeeFood/)
+  assert.match(direct, /No marketplace commission on direct orders[^]*?Lalamove delivery charges and any online payment processing fees still apply/)
+  assert.match(setup, /ordering website on your restaurant's own domain/)
+  assert.match(setup, /Optional courier for orders placed on your website/)
+})
