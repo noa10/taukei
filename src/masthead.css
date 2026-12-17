@@ -1,0 +1,144 @@
+/* Tauke's paper and forest palette, with the Bakaris masthead geometry. */
+:root {
+  --header: clamp(3.625rem, 5vw, 5.75rem);
+  --nav-settle: 360ms;
+  --nav-snap: 230ms;
+  --nav-ease: cubic-bezier(.22,.78,.18,1);
+}
+.masthead {
+  position: sticky; z-index: 30; inset-block-start: 0;
+  min-block-size: var(--header); pointer-events: none;
+  --nav-glass: rgb(255 254 250 / .91);
+}
+.nav-frame {
+  position: relative; display: flex; align-items: center; justify-content: space-between;
+  margin-inline: auto; pointer-events: auto;
+}
+.nav-frame .logo { min-height: 44px; position: relative; }
+.nav-frame .logo img { width: clamp(7rem,10.5vw,10.2rem); }
+.masthead details { border: 0; margin: 0; }
+.masthead summary { padding: 0; list-style: none; cursor: pointer; }
+.masthead summary::-webkit-details-marker { display: none; }
+.masthead summary::after { content: none; }
+.masthead :is(a,summary):focus-visible { outline-offset: 2px; }
+.masthead :is(.top-link, .product-nav > summary, .product-links a) {
+  display: flex; min-height: 44px; align-items: center;
+}
+.masthead .product-nav > summary { gap: .55em; width: fit-content; white-space: nowrap; }
+.masthead .product-nav > summary::after {
+  content: ""; display: block; flex: none; margin: -.23em .1em 0 .12em;
+  width: .44em; height: .44em; color: var(--muted-ink);
+  border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
+}
+.masthead .product-nav[open]:not([data-closing]) > summary::after { transform: translateY(.2em) rotate(225deg); }
+.masthead :is(.top-link[aria-current],.product-active > summary,.product-links a[aria-current]) {
+  color: var(--color-pandan); text-decoration: underline; text-underline-offset: .28em; text-decoration-thickness: 1px;
+}
+.masthead .action { flex: none; font-weight: 700; font-size: .9em; }
+.masthead details[data-closing] > :is(.compact-panel,.product-links) { pointer-events: none; }
+@media (min-width: 48rem) {
+  .nav-frame {
+    height: var(--header); padding-inline: clamp(2rem,7.5vw,11rem); gap: 1rem;
+    background: var(--color-paper);
+  }
+  body:has(.counter) .masthead:not([data-scrolled]) .nav-frame { background: transparent; }
+  .masthead[data-scrolled] .nav-frame { background: rgb(255 254 250 / .94); backdrop-filter: blur(18px); }
+  .masthead[data-hidden]:not(:focus-within) .nav-frame { translate: 0 -110%; pointer-events: none; }
+  .wide-nav {
+    display: flex; align-items: center; justify-content: flex-end;
+    gap: clamp(1.1rem,2.55vw,2.8rem);
+    font-size: clamp(1rem,1.25vw,1.35rem); line-height: 1.3; font-weight: 550;
+  }
+  .wide-nav > * { flex: none; }
+  .wide-nav .action { min-height: clamp(2.75rem,3.63vw,3.65rem); height: auto; padding-inline: 1.42em; }
+  .wide-nav .product-nav { position: relative; }
+  /* The pointer can cross the gap below the trigger without losing the flyout. */
+  .wide-nav .product-nav[open]:not([data-closing])::after {
+    content: ""; position: absolute; top: 100%; left: -.95rem; width: 18rem; height: 1.72rem;
+  }
+  .wide-nav .product-links {
+    position: absolute; z-index: 2; left: -.95rem; top: calc(100% + 1.66rem);
+    width: 18rem; max-height: calc(100dvh - 6rem); overflow-y: auto; overscroll-behavior: contain;
+    padding: .8rem 1.55rem; border: 1px solid var(--line); border-radius: .63rem;
+    background: rgb(255 254 250 / .9); backdrop-filter: blur(18px);
+  }
+  .wide-nav .product-links a { min-height: 3.12rem; }
+  .compact-nav { display: none; }
+}
+@media (max-width: 47.999rem) {
+  :root {
+    --tauke-nav-edge: clamp(.625rem,2.56vw,1.25rem);
+    --tauke-nav-row: clamp(3.125rem,12.82vw,6.16rem);
+    --header: calc(var(--tauke-nav-row) + 2 * var(--tauke-nav-edge));
+  }
+  .masthead { padding-top: var(--tauke-nav-edge); }
+  .wide-nav { display: none; }
+  .nav-frame {
+    --nav-round: calc(var(--tauke-nav-row) / 2);
+    --nav-pad: clamp(.94rem,3.85vw,1.86rem);
+    width: calc(100% - 2 * var(--tauke-nav-edge)); height: var(--tauke-nav-row);
+    padding-inline: var(--nav-pad);
+  }
+  .masthead[data-scrolled] .nav-frame:not(:has(.compact-nav[open]:not([data-closing]))) {
+    width: min(calc(100% - 2 * var(--tauke-nav-edge)),max(16.4rem,67vw));
+  }
+  .nav-frame::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    border: 1px solid var(--line); border-radius: var(--nav-round);
+    background: var(--nav-glass); backdrop-filter: blur(21px);
+  }
+  .nav-frame:has(.compact-nav[open]) { --nav-round: clamp(1rem,4.1vw,1.96rem); }
+  .nav-frame:has(.compact-nav[open])::before {
+    border-bottom-color: transparent; border-end-start-radius: 0; border-end-end-radius: 0;
+  }
+  .nav-frame .logo img { width: clamp(7.4rem,32vw,12rem); }
+  .masthead .menu-toggle {
+    position: relative; z-index: 2; min-width: 44px; height: var(--tauke-nav-row);
+    display: grid; place-items: center end; -webkit-tap-highlight-color: transparent;
+  }
+  .nav-glyph { position: relative; width: clamp(1.55rem,6.67vw,3.2rem); height: 1.8rem; }
+  .nav-glyph::before,.nav-glyph::after {
+    content: ""; position: absolute; inset: 50% 0 auto; height: 2px; background: currentColor;
+  }
+  .nav-glyph::before { transform: translateY(-4px); }
+  .nav-glyph::after { transform: translateY(2px); }
+  .compact-nav[open]:not([data-closing]) .nav-glyph::before { transform: rotate(45deg); }
+  .compact-nav[open]:not([data-closing]) .nav-glyph::after { transform: rotate(-45deg); }
+  .compact-panel {
+    position: absolute; z-index: 1; inset: calc(100% - 1px) 0 auto;
+    max-height: calc(100dvh - var(--header) + 1px); overflow-y: auto; overscroll-behavior-y: contain;
+    padding: clamp(1.35rem,7.4vw,3.55rem) var(--nav-pad) clamp(1.45rem,7.7vw,3.69rem);
+    border: 1px solid var(--line); border-top: 0; border-radius: 0 0 var(--nav-round) var(--nav-round);
+    background: var(--nav-glass); backdrop-filter: blur(21px);
+  }
+  .menu-caption {
+    font-size: clamp(1.05rem,4.6vw,2.2rem); line-height: 1.35;
+    padding-bottom: clamp(.8rem,4.5vw,2.16rem); margin-bottom: clamp(.42rem,2.5vw,1.2rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .compact-panel > .top-link,.compact-panel .product-nav > summary {
+    width: fit-content; min-height: clamp(2.75rem,13.85vw,6.63rem);
+    font-size: clamp(1.95rem,9.6vw,4.6rem); line-height: 1.1; letter-spacing: -.035em; font-weight: 520;
+  }
+  .compact-panel .product-nav > summary::after { width: .24em; height: .24em; }
+  .compact-panel .product-links { font-size: clamp(1.1rem,5.35vw,2.56rem); line-height: 1.2; }
+  .compact-panel .product-links a { min-height: max(44px,11.2vw); gap: .62em; }
+  .compact-panel .product-links a::before {
+    content: ""; width: .26em; aspect-ratio: 1; background: var(--muted-ink); border-radius: 50%; flex: none;
+  }
+  .compact-panel .action {
+    margin-top: clamp(1.15rem,6.1vw,2.92rem); min-height: max(44px,10.75vw);
+    height: auto; padding: .46em 1.35em; font-size: clamp(1rem,4.36vw,2.09rem);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .masthead :is(.top-link,.product-nav > summary,.product-links a):hover {
+    color: var(--color-pandan); text-decoration: underline; text-underline-offset: .28em; text-decoration-thickness: 1px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nav-frame { transition: translate var(--nav-settle) var(--nav-ease), background-color var(--nav-snap), width var(--nav-settle) var(--nav-ease); }
+  .nav-frame::before { transition: border-radius var(--nav-settle) var(--nav-ease); }
+  .nav-glyph::before,.nav-glyph::after,.masthead .product-nav > summary::after { transition: transform var(--nav-snap) var(--nav-ease); }
+  .masthead .action:hover { transform: none; }
+}

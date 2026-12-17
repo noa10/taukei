@@ -16,9 +16,21 @@ Run `npm run build` to regenerate `dist/` and `npm run preview` to serve it. The
 
 Edit [site.config.js](site.config.js) and rebuild. Set `whatsapp` to international digits such as the supplied `60136980328`. Replace a Malaysian number’s leading domestic zero with 60. Leave it empty to promote email everywhere. Enter the draft and subject as plain text. Keep the canonical URL’s trailing slash. Contact details are public.
 
-## Local production checks
+## Pages
 
-Three fresh Chrome runs per Lighthouse profile on 16 December 2026, using [Vite preview](http://127.0.0.1:4173/). Times are medians. Transfer sizes include headers and use decimal KB.
+| URL | Product question |
+| --- | --- |
+| / | What does Tauke do during a lunch service? |
+| /counter-table/ | How do the register, table QR and settlement work? |
+| /direct-ordering/ | How can guests order ahead from my own website? |
+| /kitchen-reports/ | What can staff see during service, and what can I check after closing? |
+| /setup/ | What is part of the core setup and what needs to be scoped separately? |
+
+Vite outputs one static HTML file per URL. Serve the output at the domain root with directory index support for the nested URLs above; the site does not need an SPA rewrite. Open the direct URLs with npm run preview and check page titles, Product and Setup navigation, the offline FAQ deep link, and the illustrated order examples. Unit tests cover every route, shared contact links and the email-only fallback.
+
+## Original single-page production checks
+
+Before the product pages were added: three fresh Chrome runs per Lighthouse profile on 16 December 2026, using [Vite preview](http://127.0.0.1:4173/). Times are medians. Transfer sizes include headers and use decimal KB.
 
 | Metric | Goal | Mobile | Desktop |
 | --- | --- | ---: | ---: |
